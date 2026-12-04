@@ -26,3 +26,7 @@ paper/*.spl
 # OS / editor noise
 .DS_Store
 Thumbs.db
+
+# Local submission bundle build artifacts
+submission/
+ClinFair-MoE+_submission.zip

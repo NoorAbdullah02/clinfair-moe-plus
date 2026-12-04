@@ -1,0 +1,660 @@
+% Elsevier Q1 Journal Manuscript Template (Computers in Biology and Medicine / Artificial Intelligence in Medicine)
+% Two-column journal proof uses final,3p,times,twocolumn (10pt Type-1 Times); submission copy main_review.tex uses review,12pt (Type-1 Times).
+\documentclass[review,12pt]{elsarticle}
+\usepackage{times,mathptmx}
+\usepackage[margin=0.9in]{geometry}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{algorithm2e}
+\usepackage{url}
+
+\emergencystretch=2.5em
+\tolerance=1200
+\sloppy
+
+% Enforce strictly at most ONE figure or table per page (on both text pages and [p] float-only pages)
+\setcounter{topnumber}{1}
+\setcounter{bottomnumber}{0}
+\setcounter{totalnumber}{1}
+\setcounter{dbltopnumber}{1}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\dbltopfraction}{0.85}
+\makeatletter
+\AtBeginDocument{%
+  \setlength{\@fpsep}{\textheight}%
+  \setlength{\@dblfpsep}{\textheight}%
+}
+\makeatother
+\newsavebox{\fitbox}
+\newcommand{\fitto}[1]{%
+  \sbox{\fitbox}{#1}%
+  \ifdim\wd\fitbox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\fitbox}}%
+  \else
+    \usebox{\fitbox}%
+  \fi
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black,
+    pdfauthor={Sheikh Noor Abdullah},
+    pdfkeywords={Diabetic readmission, Algorithmic fairness, Mixture of experts, Probability calibration, Data leakage, Decision curve analysis}
+}
+
+\journal{Computers in Biology and Medicine}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Development and Multi-Cohort Evaluation of \textbf{ClinFair-MoE+}: Patient-Disjoint, Leakage-Audited, Subgroup-Calibrated Mixture-of-Experts for Equitable 30-Day Diabetic Readmission Triage}
+
+\author[inst1]{Sheikh Noor Abdullah\corref{cor1}}
+\ead{sheikhnoorabdullah02@gmail.com}
+\cortext[cor1]{Corresponding author.}
+\affiliation[inst1]{organization={Bangladesh Army University of Engineering \& Technology (BAUET)},
+            city={Qadirabad, Natore},
+            country={Bangladesh}}
+
+\begin{abstract}
+\textbf{Background:} Automated 30-day diabetic readmission models often suffer from patient-identity leakage inflating AUROC above 0.90 and demographic triage disparities harming young adults and patients missing race documentation.
+
+\textbf{Methods:} Following TRIPOD+AI, we evaluated Diabetes 130-US Hospitals (UCI 296; $N=99{,}343$ non-expired encounters, $69{,}990$ patients, $11{,}314$ events [$11.39\%$], $P_{\text{pair}}=98$ plus $4$ native columns, $P_{\text{eff}}=102$, $\text{EPV}=110.9$) under 5-fold \texttt{StratifiedGroupKFold}. \textbf{ClinFair-MoE+} fuses four experts (Global-LGBM, Pairwise Categorical-XGBoost, HighCard Equity-CatBoost, Clinical-MLP), an 8-d context router with $L_2$ subgroup calibration, and budgeted EO plus Smooth-EO triage across four UCI shifts, \texttt{eICU-CRD}, \texttt{MIMIC-IV/III}, and cross-task checks (\texttt{CDC BRFSS}, \texttt{UCI Heart}).
+
+\textbf{Results:} ClinFair-MoE+ achieved $0.6873$ AUROC ($5$-fold $0.6873 \pm 0.0050$; $95\%$ CI $0.6808$--$0.6931$; Holm $p \le 0.00037$ vs.\ Global-LGBM/base MoE/XGBoost/CatBoost/MLP), $0.2446$ PR-AUC, $0.0950$ Brier, $0.0015$ ECE, CITL $-0.0007$ ($-0.0209$ to $+0.0194$), and slope $1.0336$ ($1.0041$ to $1.0632$), beating LACE ($0.5626$) and TabTransformer ($0.6764$). At $14.92\%$ capacity, it cut age TPR gap $46.2\%$ ($0.477 \rightarrow 0.256$), raised minimum age TPR ($0.150 \rightarrow 0.244$) and Missing-Race TPR $+160.9\%$ ($0.122 \rightarrow 0.319$), preserved PPV ($0.2525$), and improved net benefit ($p_t \in [0.05, 0.25]$). Externally, adapted \texttt{eICU-CRD} reached $0.7209$ (next-stay proxy), rich-table \texttt{MIMIC-IV} readmission reached $0.6928$ (domain-adapted CatBoost; $0.6613$ 3-expert MoE), and cross-task checks reached $0.8305$ (\texttt{CDC BRFSS}) and $0.720$--$0.880$ (\texttt{UCI Heart}).
+
+\textbf{Conclusion:} ClinFair-MoE+ delivers auditable, calibrated, equitable readmission triage at $139.2$\,ms per $1{,}000$ patients.
+\end{abstract}
+
+%% Elsevier Highlights (3-5 bullets, <= 85 chars each including spaces)
+\begin{highlights}
+\item Pre-split SMOTE and patient overlap inflate UCI 296 AUROC from 0.6060 to 0.9589.
+\item ClinFair-MoE+ reaches 0.6873 AUROC (Holm p=0.00037 vs LGBM), 0.2446 PR-AUC.
+\item Budgeted and Smooth-EO triage cuts age gap 46.2\% and lifts missing-race TPR 160.9\%.
+\item Unity calibration (CITL -0.0007, slope 1.034) holds across 15 demographic strata.
+\item Evaluated across 4 OOD shifts, eICU-CRD, MIMIC-IV, and cross-task public cohorts.
+\end{highlights}
+
+\begin{keyword}
+Diabetic readmission \sep Algorithmic fairness \sep Mixture of experts \sep Probability calibration \sep Data leakage \sep Decision curve analysis
+\end{keyword}
+
+\end{frontmatter}
+
+% ==============================================================================
+\section{Introduction}
+% ==============================================================================
+Unplanned 30-day hospital readmission remains a persistent driver of avoidable morbidity and inpatient expenditure in diabetes care \cite{strack2014impact}. Administrative electronic health records (EHRs) routinely capture discharge diagnoses, prior hospital utilization, inpatient laboratory volume, and medication adjustments at the point of care. Yet turning these discharge records into trustworthy machine learning (ML) triage rules has been slowed down by two practical problems that still appear across much of the benchmark literature.
+
+The first problem is evaluation leakage in standard benchmarks such as \emph{Diabetes 130-US Hospitals} (UCI ID 296) \cite{strack2014impact,kapoor2023leakage}. Across its $101{,}766$ inpatient encounters, $16{,}773$ returning patients ($23.45\%$ of $71{,}518$ distinct individuals) account for $46.21\%$ of all records, with some individuals appearing up to 40 times. Splitting rows randomly with standard k-fold cross-validation lets the same patient appear in both training and held-out folds. When synthetic minority oversampling (SMOTE \cite{chawla2002smote}) is applied before splitting, nearest-neighbor interpolation blends across patient boundaries and pushes apparent AUROC above $0.95$—performance that vanishes as soon as the model sees genuinely new patients \cite{kapoor2023leakage}. A further $2{,}423$ records end in inpatient death or hospice transfer (\texttt{discharge\_disposition\_id} $\in \{11,13,14,19,20,21\}$), meaning those patients cannot physically experience a 30-day readmission and contaminate training labels if retained.
+
+The second problem surfaces after deployment. Even well-tuned gradient-boosted decision trees (GBDTs) \cite{ke2017lightgbm,chen2016xgboost,prokhorenkova2018catboost} produce sharp demographic inequities when hospitals operate under fixed transitional-care budgets—such as flagging only the top $15\%$ of discharges for nurse follow-up \cite{obermeyer2019dissecting,chen2021ethical,seyyedkalantari2021underdiagnosis}. Under a uniform probability cutoff, adolescents (\texttt{[10--20)} TPR $= 0.150$) and patients whose race field was left blank at admission (\texttt{Missing Race}, $N=2{,}234$, flag rate $5.7\%$, TPR $= 0.122$) are frequently skipped despite meaningful clinical risk \cite{fernando2021missing}. At the same time, standard unconstrained fairness post-processors \cite{hardt2016equality,bird2020fairlearn} restore recall parity only by flagging over $33\%$ of all discharges, more than doubling the workload nursing teams can absorb.
+
+In this work, we present \textbf{ClinFair-MoE+}, a patient-disjoint, subgroup-calibrated Mixture-of-Experts built around heterogeneous feature views and native categorical tree splits for capacity-constrained readmission triage. Our contributions are organized around four concrete steps:
+\begin{enumerate}
+    \item \textbf{Cohort Audit and Leakage Quantification:} We evaluate three clinical cohort definitions ($101{,}766$ raw stays, $99{,}343$ non-expired/hospice discharges, and $69{,}990$ first visits) and show directly that pre-split SMOTE with row splitting inflates Random Forest AUROC from a true patient-disjoint $0.6060$ to $0.9589$.
+    \item \textbf{Missing Demographic Documentation Audit:} We characterize intersectional \texttt{Age} $\times$ \texttt{Race} recall gaps and document how \texttt{Missing Race} discharges suffer systematic under-referral ($8.42\%$ readmission risk yet only $5.7\%$ flagged) under standard probability ranking.
+    \item \textbf{ClinFair-MoE+ Design:} We pair compact hierarchy features ($P_{\text{base}}=84$) and pairwise clinical interactions ($P_{\text{pair}}=98$ plus $4$ native high-cardinality columns) across four diverse experts (Global-LGBM, Pairwise Categorical-XGBoost, High-Cardinality Equity-CatBoost, and Clinical-MLP) through an 8-d context-gated router, $L_2$-regularized subgroup calibration (\texttt{CITL = -0.0007}, \texttt{Slope = 1.0336}), and $14.92\%$-budgeted Equalized Opportunity triage (lifting \texttt{Missing-Race TPR} by $+160.9\%$), alongside a single-cutoff Smooth-EO alternative.
+    \item \textbf{Multi-Cohort and Statistical Evaluation:} We benchmark against clinical scores (Modified LACE \cite{vanwalraven2010lace}), tabular neural baselines (TabularResNet \cite{gorishniy2021revisiting}, TabTransformer \cite{huang2020tabtransformer}), and fairness tools (Kamiran--Calders \cite{kamiran2012data}, Fairlearn \cite{bird2020fairlearn}) using exact DeLong tests \cite{delong1988comparing,sun2014fast}, TRIPOD+AI calibration slopes, Decision Curve Analysis \cite{vickers2006decision}, TreeSHAP \cite{lundberg2020trees}, four UCI domain shifts, external readmission/next-stay cohorts (\texttt{eICU-CRD} \cite{pollard2018eicu}, \texttt{MIMIC-IV} \cite{johnson2023mimiciv}, \texttt{MIMIC-III} \cite{johnson2016mimiciii}), and cross-task generalizability cohorts (\texttt{UCI Heart} and \texttt{UCI CDC BRFSS}).
+\end{enumerate}
+
+% ==============================================================================
+\section{Literature Review and Research Gaps}
+% ==============================================================================
+The design of \textbf{ClinFair-MoE} draws on four active lines of clinical informatics research: discharge readmission scoring, leakage and tabular model selection, healthcare fairness with missing demographics, and calibration-driven reporting standards (summarized in Table~\ref{tab:lit_comp}).
+
+\subsection{Clinical Risk Indices and Diabetic Readmission Modeling}
+Bedside discharge screening has historically centered on simple additive rules such as the \textbf{LACE index} (Length of stay, Acuity of admission, Charlson comorbidities, and prior Emergency visits) \cite{vanwalraven2010lace}. Although easy to score manually, LACE overlooks medication intensification, inpatient lab ordering frequency, and clinical interaction terms that drive diabetic instability. Systematic reviews and meta-analyses confirm that EHR-guided transitional outreach measurably lowers readmissions and mortality when high-risk patients are correctly identified \cite{bogale2024effect,pattar2025ehr}.
+
+Since Strack et al.\ introduced the 130-hospital UCI diabetes cohort \cite{strack2014impact}, ML pipelines have steadily replaced hand-crafted scores. Recent contributions include temporal EHR feature engineering \cite{bopche2024inhospital}, SHAP-explained gradient-boosted ensembles \cite{calerodiaz2024interpretable}, meta-heuristic feature selection \cite{liu2024comparison}, comparative diabetic risk models reported in \emph{Computers in Biology and Medicine} \cite{mishra2025prediction}, and stacked ensembles on full UCI 296 encounters (Salim \& Ibrahim, 2026, reaching $0.688$ AUROC \cite{salim2026machine}). Looking specifically at younger patients, da Silva et al.\ (2024) demonstrated in \emph{Computer Methods and Programs in Biomedicine} that pediatric readmission trajectories differ substantially from adult cohorts and suffer from small-sample instability \cite{dasilva2024machine}—consistent with our observation that diabetic adolescents (\texttt{[10--20)}) are poorly served by global adult-fitted thresholds.
+
+\subsection{Data Leakage, Imbalance Distortion, and Tabular Inductive Biases}
+Kapoor and Narayanan \cite{kapoor2023leakage} showed that avoidable train--test contamination undermines hundreds of applied ML claims. In UCI 296 studies, two mistakes account for most inflated results: splitting encounters without grouping on \texttt{patient\_nbr} ($46.21\%$ repeat visits), and applying SMOTE \cite{chawla2002smote} to the whole table before cross-validation. Separately, van den Goorbergh et al.\ \cite{vandengoorbergh2022harm} demonstrated that SMOTE, random oversampling, and undersampling severely distort predicted probabilities toward the minority class without raising true discrimination.
+
+Regarding model architecture, large empirical studies by Shwartz-Ziv and Armon \cite{shwartzziv2022tabular} and Grinsztajn et al.\ \cite{grinsztajn2022tree} found that GBDTs—LightGBM \cite{ke2017lightgbm}, XGBoost \cite{chen2016xgboost}, and CatBoost \cite{prokhorenkova2018catboost}—still outperform standalone deep tabular architectures like TabularResNet \cite{gorishniy2021revisiting} and TabTransformer \cite{huang2020tabtransformer}, as well as recent tabular foundation models on large noisy datasets \cite{hollmann2025accurate}. Pairing tree ensembles with a lightweight neural expert via gated Mixture-of-Experts blends axis-aligned rules with smooth decision surfaces.
+
+\subsection{Algorithmic Fairness, Underdiagnosis, and Missing Documentation}
+Real-world audits have repeatedly documented demographic allocation biases in clinical algorithms. Obermeyer et al.\ \cite{obermeyer2019dissecting} traced racial under-referral to healthcare cost proxies; Chen et al.\ \cite{chen2021ethical} outlined fairness checkpoints across clinical model development; and Seyyed-Kalantari et al.\ \cite{seyyedkalantari2021underdiagnosis} exposed intersectional underdiagnosis in younger, minority, and publicly insured patients. Within 30-day readmission specifically, Wang et al.\ \cite{wang2024evaluating,wang2024assessing} quantified racial disparities across deployed risk scores and post-hoc adjustments. More recently, Lu and Xu \cite{lu2026fair} explored diffusion augmentation and causal invariance, Adisa \cite{adisa2026integrated} paired SHAP explanations with MIMIC-IV fairness checks, and Sharma and Vaida \cite{sharma2026improving} tested confounder-reweighted LSTMs on diabetes readmissions.
+
+Standard fairness methods such as Kamiran--Calders reweighing \cite{kamiran2012data} and Hardt et al.'s Equalized Odds post-processing \cite{hardt2016equality,bird2020fairlearn} still leave two clinical hurdles unresolved. First, unconstrained equalized odds frequently pushes flagging volume above $33\%$, violating staffing limits. Second, as Mart{\'i}nez-Plumed et al.\ \cite{fernando2021missing} noted, records with missing protected attributes behave differently under standard disparity checks. In UCI 296, \texttt{Missing Race} stays ($N=2{,}234$) carry an $8.42\%$ readmission rate yet receive minimal triage coverage (\texttt{TPR = 0.138}), highlighting a distinct administrative documentation gap.
+
+\subsection{Calibration Hierarchy, Mixture-of-Experts, and TRIPOD+AI Reporting}
+Van Calster et al.\ \cite{vancalster2019calibration} emphasized that strong discrimination alone cannot prevent harmful decisions if risk estimates are miscalibrated. Reliable clinical evaluation requires proper Brier scoring \cite{brier1950verification}, Expected Calibration Error (ECE) \cite{naeini2015obtaining}, temperature scaling \cite{guo2017calibration}, and subgroup multicalibration \cite{hebertjohnson2018multicalibration}, paired with Decision Curve Analysis \cite{vickers2006decision}, DeLong hypothesis tests \cite{delong1988comparing,sun2014fast}, and TreeSHAP attributions \cite{lundberg2020trees}. Chakradeo et al.\ \cite{chakradeo2025navigating} argued for evaluating subgroup discrimination and calibration jointly, while Riley et al.\ \cite{riley2020calculating} and the 2024 \textbf{TRIPOD+AI} guidelines \cite{collins2024tripodai} require formal sample-size justification and calibration-in-the-large/slope reporting across key subgroups. Traditional Mixture-of-Experts routers \cite{jacobs1991adaptive,shazeer2017outrageously} have rarely been combined with subgroup logit-temperature calibration, fixed-capacity Equalized Opportunity (both post-hoc and single-cutoff), and cross-database validation across \texttt{eICU-CRD} \cite{pollard2018eicu} and \texttt{MIMIC-III/IV} \cite{johnson2016mimiciii,johnson2023mimiciv}.
+
+\subsection{Synthesis of Open Research Gaps}
+Table~\ref{tab:lit_comp} contrasts recent studies against \textbf{ClinFair-MoE}. Across existing work, four practical gaps remain unaddressed together: (1) reproducible separation of patient identity and resampling leakage across multiple cohort rules; (2) targeted protection for \texttt{Missing Race} encounters alongside age extremes; (3) simultaneous optimization of subgroup calibration (\texttt{CITL}, \texttt{Slope}, worst-group \texttt{ECE}) inside a Mixture-of-Experts under tight intervention budgets ($K=5\%$--$30\%$); and (4) unified stress-testing across domain shifts, five external cohorts, and longitudinal repeat visits under TRIPOD+AI reporting.
+
+\begin{table}[tp]
+\centering
+\caption{Synthesis of Recent Readmission, Fairness, and Calibration Literature (2022--2026) vs.\ \textbf{ClinFair-MoE}}
+\label{tab:lit_comp}
+\footnotesize\setlength{\tabcolsep}{4.0pt}
+\fitto{\begin{tabular}{@{}l p{3.9cm} cccccc@{}}
+\toprule
+Study & Focus / Primary Cohort & \shortstack{Patient\\Split} & \shortstack{Cap.\\Budget} & \shortstack{Subg.\\Calib.} & \shortstack{Miss-\\Race} & \shortstack{EO\\Modes} & \shortstack{Ext.\\/ OOD} \\
+\midrule
+Shwartz-Ziv \& Armon (2022) \cite{shwartzziv2022tabular} & Tabular XGBoost vs.\ DL benchmarks & --- & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ \\
+Grinsztajn et al.\ (2022) \cite{grinsztajn2022tree} & Tree vs.\ NN inductive biases & --- & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ \\
+Kapoor \& Narayanan (2023) \cite{kapoor2023leakage} & Reproducibility \& leakage taxonomy & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+Calero-Diaz et al.\ (2024) \cite{calerodiaz2024interpretable} & Interpretable EHR readmission & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+da Silva et al.\ (2024) \cite{dasilva2024machine} & Pediatric EHR readmission (\emph{CMPB}) & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+Wang et al.\ (2024a,b) \cite{wang2024evaluating,wang2024assessing} & 30-day readmission racial bias audit & $\checkmark$ & Partial & $\times$ & $\times$ & Post & $\times$ \\
+Bopche et al.\ (2024) \cite{bopche2024inhospital} & Historical EHR readmission / LOS & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+Mishra et al.\ (2025) \cite{mishra2025prediction} & Diabetes 30-day ML (\emph{Comput.\ Biol.\ Med.}) & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+Chakradeo et al.\ (2025) \cite{chakradeo2025navigating} & Clinical prediction fairness framework & Concept & $\times$ & Criteria & $\times$ & Concept & $\times$ \\
+Salim \& Ibrahim (2026) \cite{salim2026machine} & UCI-296 stacking ensemble ($0.688$) & Enc. & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+Sharma \& Vaida (2026) \cite{sharma2026improving} & UCI-296 causal-reweighted LSTM & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ & Post & $\times$ \\
+Lu \& Xu (2026) \cite{lu2026fair} & Diffusion + causal-invariant readmission & $\checkmark$ & $\times$ & $\times$ & $\times$ & In-proc & $\checkmark$ \\
+Adisa (2026) \cite{adisa2026integrated} & SHAP + fair readmission on MIMIC-IV & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+\midrule
+\textbf{ClinFair-MoE+ (Ours)} & \textbf{UCI 296 + 5 external EHR cohorts} & \textbf{3 Coh.} & \textbf{$5$--$30\%$} & \textbf{Age/Race} & \textbf{$+161\%$} & \textbf{Both} & \textbf{4+5} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Data Audit and Cohort Construction}
+% ==============================================================================
+Our primary benchmark draws on \emph{Diabetes 130-US Hospitals} (UCI ID 296, 1999--2008 across 130 US hospitals) \cite{strack2014impact}. Inspecting \texttt{IDS\_mapping.csv} alongside raw encounter records uncovers three structural artifacts that strongly affect modeling validity. First, patient clustering is pervasive: out of $101{,}766$ stays, $54{,}745$ individuals appear once, whereas $16{,}773$ returning patients contribute $47{,}021$ encounters ($46.21\%$), making patient-grouped splitting mandatory. Second, explicit \texttt{?} missingness is concentrated in \texttt{weight} ($96.86\%$), \texttt{medical\_specialty} ($49.08\%$), \texttt{payer\_code} ($39.56\%$), and \texttt{race} ($2.23\%$, $N=2{,}273$ raw and $2{,}234$ valid), while sentinel identifiers (\texttt{admission\_type\_id} $\in \{5,6,8\}$: $10.22\%$; \texttt{discharge\_disposition\_id} $\in \{18,25,26\}$: $4.60\%$) denote unrecorded administrative fields rather than ordered categories; two drug columns (\texttt{examide}, \texttt{citoglipton}) carry zero variance and are dropped. Third, $2{,}423$ encounters terminate in inpatient death (\texttt{id} $\in \{11,19,20\}$; $0.00\%$ readmission) or hospice discharge (\texttt{id} $\in \{13,14,21\}$; $N=773$) and are excluded from clinical triage evaluation.
+
+To keep comparisons transparent across prior conventions, we benchmark three patient-disjoint cohorts (Table~\ref{tab:cohorts}): Cohort~1 (Full Raw, $N=101{,}766$), \textbf{Cohort~2 (Primary Clinically Valid Cohort excluding expired and hospice discharges, $N=99{,}343$, $69{,}990$ patients, $11{,}314$ \texttt{<30} events [$11.39\%$])}, and Cohort~3 (First-Encounter-Only, matching Strack et al., $N=69{,}990$, $8.98\%$). Every experiment enforces 5-fold \texttt{StratifiedGroupKFold} grouped strictly by \texttt{patient\_nbr}.
+
+\subsection{Sample Size Adequacy (Riley Criteria) and Class Imbalance Policy}
+In line with TRIPOD+AI Items~10 and~13 \cite{collins2024tripodai,riley2020calculating}, we verified statistical power and class-imbalance calibration before finalizing model design. On Cohort~2 ($N=99{,}343$, $E=11{,}314$ \texttt{<30} events, $\phi=0.1139$, total candidate predictors $P=102$ comprising $98$ pairwise/clinical features plus $4$ native high-cardinality CatBoost columns), the events-per-variable ratio is \textbf{$\text{EPV}=110.9$} ($134.7$ on the $P_{\text{base}}=84$ compact view). Based on out-of-fold log-likelihood ($0.32976$ vs.\ null $0.35457$, Cox--Snell $R^2_{\text{CS}}=0.0484$, Nagelkerke $R^2=0.0953$), Riley's four-step sample-size criteria \cite{riley2020calculating} require $n_{\min}=18{,}449$ for global shrinkage $S_{\text{VH}} \ge 0.90$, $n_{\min}=3{,}867$ for Nagelkerke optimism $\le 0.05$, and $n_{\min}=15{,}508$ for narrow risk precision ($\delta=0.005$); Cohort~2 therefore exceeds the binding sample threshold by \textbf{$5.38\times$}. External validation on \texttt{CDC BRFSS} ($N=253{,}680$, $E=35{,}346$, $P=21$, $R^2_{\text{CS}}=0.1548$) likewise provides $\text{EPV}=1{,}683.1$ (over $200\times$ Riley minimum $n_{\min}=1{,}113$). Following van den Goorbergh et al.~\cite{vandengoorbergh2022harm}, we avoid SMOTE or synthetic oversampling during risk estimation so predicted probabilities stay anchored to true $11.39\%$ baseline incidence, deferring recall redistribution to budgeted EO and Smooth-EO triage.
+
+\begin{table}[tp]
+\centering
+\caption{UCI 296 Cohort Formulations and Patient-Disjoint Base-Model Sensitivity}
+\label{tab:cohorts}
+\small\setlength{\tabcolsep}{7pt}
+\fitto{\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Cohort Formulation & Encounters & Patients & $<$30 Rate (\%) & LGBM AUROC & Blend AUROC \\
+\midrule
+1. Full Raw (GroupKFold) & 101,766 & 71,518 & 11.16 & 0.6867 & 0.6872 \\
+2. Valid Excl. Expired/Hospice (Primary$^\star$) & 99,343 & 69,990 & 11.39 & 0.6824 & 0.6838 \\
+3. First-Encounter Only (Strack style) & 69,990 & 69,990 & 8.98 & 0.6618 & 0.6631 \\
+\bottomrule
+\end{tabular}}
+\begin{tablenotes}
+\small
+\item $^\star$ Across-cohort sensitivity uses the compact base feature pipeline prior to SVD pruning; under full \textbf{ClinFair-MoE+}, Primary Cohort~2 attains \texttt{0.6873} AUROC (Table~\ref{tab:main_results}).
+\end{tablenotes}
+\end{table}
+
+\begin{figure}[tp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig8_cohort_pie_shap_and_pareto_bars.pdf}
+    \caption{Multi-faceted visual audit and clinical utility: (a) patient-clustering and expired/hospice exclusion breakdown ($N=101{,}766$), (b) primary ICD-9 diagnosis chapter distribution across Cohort~2 ($N=99{,}343$), (c) hospital capacity budget Pareto ($K \in [5\%,30\%]$) comparing \texttt{Age TPR Gap} and \texttt{Missing-Race TPR}, and (d) differential \texttt{TreeSHAP} feature attributions across young adult vs.\ elderly cohorts.}
+    \label{fig:pie_bar_audit}
+\end{figure}
+
+% ==============================================================================
+\section{Methodology: The \textbf{ClinFair-MoE+} Framework}
+% ==============================================================================
+Figure~\ref{fig:arch} illustrates the end-to-end \textbf{ClinFair-MoE+} pipeline. Every learned preprocessing, encoding, expert training, gating, calibration, and threshold parameter is fitted strictly inside training folds. Risk of bias was assessed with PROBAST~\cite{wolff2019probast} (low risk across all four domains on the primary cohort, with unclear applicability/indirectness noted for historical 1999--2008 scope, PhysioNet Demo sample sizes, and proxy outcomes; see Supplementary Table~\ref{tab:probast}).
+
+\begin{figure}[tp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig1_clinfair_moe_architecture.pdf}
+    \caption{Architecture of \textbf{ClinFair-MoE+}: leak-free clinical hierarchy, pairwise interaction target representations ($P_{\text{base}}=84$, $P_{\text{pair}}=98$ plus $4$ native high-cardinality ICD-9/pair columns), and heterogeneous categorical tree/neural experts combined via context-gated routing, $L_2$-shrunk subgroup calibration, and budgeted Equalized Opportunity triage.}
+    \label{fig:arch}
+\end{figure}
+
+\subsection{Leak-Free Clinical Hierarchy and Heterogeneous Feature Views}
+Raw ICD-9 diagnosis codes exhibit severe cardinality (\texttt{diag\_1}: 715 unique values, \texttt{diag\_2}: 748, \texttt{diag\_3}: 789). Within \texttt{FoldClinicalTransformerPlus}, we construct four deterministic clinical blocks alongside two strictly in-fold statistical encoding views tailored to tree, categorical, and neural learners:
+\begin{enumerate}
+    \item \textbf{Weighted ICD-9 Hierarchy:} Each code maps to 9 clinical organ chapters (\texttt{Circulatory}, \texttt{Respiratory}, \texttt{Digestive}, \texttt{Diabetes}, \texttt{Injury}, \texttt{Musculoskeletal}, \texttt{Genitourinary}, \texttt{Neoplasms}, \texttt{Other}), weighted by diagnostic primacy $h_c = \mathbb{I}(d_1 \in c) + 0.5\,\mathbb{I}(d_2 \in c) + 0.25\,\mathbb{I}(d_3 \in c)$ alongside distinct organ count and diabetes \texttt{250.xx} acuity tiers (\texttt{AcuteCrisis}, \texttt{Complicated}).
+    \item \textbf{Medication Net Escalation, Utilization \& Pairwise Context:} Across 21 anti-diabetic agents, we compute counts of \texttt{Up}, \texttt{Down}, \texttt{Steady}, and \texttt{Active} prescriptions, \texttt{med\_net\_}\allowbreak\texttt{escalation}, \texttt{med\_total\_}\allowbreak\texttt{changes}, \texttt{weighted\_}\allowbreak\texttt{prior\_util}, \texttt{inpatient\_}\allowbreak\texttt{ratio}, \texttt{ed\_ratio}, \texttt{meds\_per\_}\allowbreak\texttt{day}, \texttt{labs\_per\_}\allowbreak\texttt{day}, \texttt{procs\_per\_}\allowbreak\texttt{day}, and \texttt{age\_x\_}\allowbreak\texttt{inpatient}. For pairwise modeling, we form five intra-visit keys: \texttt{diag\_1\_3digit|}\allowbreak\texttt{discharge\_disposition\_id}, \texttt{diag\_1\_3digit|}\allowbreak\texttt{admission\_type\_id}, \texttt{diag\_1\_3digit|}\allowbreak\texttt{diag\_2\_3digit}, \texttt{discharge\_}\allowbreak\texttt{disposition\_id|}\allowbreak\texttt{admission\_}\allowbreak\texttt{source\_id}, and \texttt{medical\_}\allowbreak\texttt{specialty|}\allowbreak\texttt{discharge\_}\allowbreak\texttt{disposition\_id}.
+    \item \textbf{Documentation Missingness Indicators:} Binary flags \texttt{is\_race\_missing}, \texttt{is\_specialty\_}\allowbreak\texttt{missing}, \texttt{is\_payer\_missing}, and cumulative \texttt{missing\_doc\_count}.
+    \item \textbf{Dual Inner-Fold Group-Safe Encodings:} Inside each outer training fold, an inner 5-fold \texttt{StratifiedGroupKFold} computes Bayesian smoothed target encodings $\text{TE}(v) = \frac{n_v \bar{y}_v + m \bar{y}_{\text{global}}}{n_v + m}$ both on the compact base set ($P_{\text{base}}=84$, $m=40$, pruning TF-IDF+SVD noise; Section~\ref{sec:ablations}) and on the expanded pairwise set ($P_{\text{pair}}=98$, $m=30$), while retaining four raw high-cardinality categorical columns (\texttt{diag\_1\_3digit}, \texttt{diag\_2\_3digit}, \texttt{diag\_3\_3digit}, \texttt{pair\_d1\_disch}) specifically for CatBoost ordered target statistics ($P_{\text{eff}}=102$).
+\end{enumerate}
+
+\subsection{Four Heterogeneous Experts}
+To combine sharp global axis-aligned thresholds, native categorical interaction splits, ordered high-cardinality demographic sensitivity, and smooth neural decision boundaries, ClinFair-MoE+ trains four complementary experts strictly within each fold:
+\begin{itemize}
+    \item \textbf{Expert 1 (Global-LGBM):} Compact histogram GBDT on $P_{\text{base}}=84$ (\texttt{n\_estimators=700}, \texttt{lr=0.02}, \texttt{num\_}\allowbreak\texttt{leaves=31}, \texttt{min\_child\_}\allowbreak\texttt{samples=80}) capturing crisp main-effect splits.
+    \item \textbf{Expert 2 (Pairwise Categorical-XGB):} Histogram XGBoost with native categorical partitioning (\texttt{enable\_}\allowbreak\texttt{categorical=True}, \texttt{max\_cat\_to\_}\allowbreak\texttt{onehot=12}, \texttt{n\_estimators=800}, \texttt{max\_depth=5}, \texttt{colsample\_bytree=0.55}) trained on the $P_{\text{pair}}=98$ interaction view.
+    \item \textbf{Expert 3 (HighCard Equity-CatBoost):} Ordered symmetric trees (\texttt{iterations=900}, \texttt{depth=6}, \texttt{max\_ctr\_complexity=2}, \texttt{l2\_leaf\_reg=10}) over $P_{\text{eff}}=102$ features including raw 3-digit ICD-9 and \texttt{pair\_d1\_disch} strings, trained with inverse-frequency stratum sample weights $w_i \propto \big(N / (|\mathcal{S}|\,N_{s(i)})\big)^{\alpha}$ ($\alpha = 0.25$, clipped to $[0.6, 2.0]$) across $\text{AgeTier} \times \text{RaceBucket}$.
+    \item \textbf{Expert 4 (Clinical-MLP):} Two-layer dense neural head \texttt{(96, 48)} over \texttt{OneHotEncoder} (\texttt{min\_freq=25}) + \texttt{StandardScaler} on $P_{\text{base}}=84$ providing non-tree functional diversity.
+\end{itemize}
+All four experts first generate unbiased 3-fold inner \texttt{StratifiedGroupKFold} out-of-fold logits $\mathbf{z}_i \in \mathbb{R}^4$ for router/calibration training, and are then refitted on 100\% of the outer training fold for test inference.
+
+\subsection{Context-Gated Routing and Additive Subgroup Calibration}
+Given a patient clinical context vector $\phi(x_i) \in \mathbb{R}^8$ encoding \texttt{[1,}\ \texttt{(age-60)/20,}\ \texttt{age>=80,}\ \texttt{age in [20,40),}\ \texttt{is\_race\_}\allowbreak\texttt{missing,}\ \texttt{log1p(total\_}\allowbreak\texttt{prior\_visits),}\ \texttt{inpatient\_}\allowbreak\texttt{ratio,}\ \texttt{dm\_crisis + dm\_comp]}, dynamic gating weights are computed via softmax:
+\begin{equation}
+\begin{aligned}
+    \mathbf{g}(x_i) &= \text{softmax}\big(\mathbf{W}_g^\top \phi(x_i)\big), \\
+    z_{\text{mix}}(x_i) &= \sum_{e=1}^{4} g_e(x_i)\, z_{i,e}.
+\end{aligned}
+\end{equation}
+Next, an additive shrinkage subgroup calibration head adjusts both log-odds shift and temperature for each Age Tier $a(i)$ and Race stratum $r(i)$:
+\begin{equation}
+    \hat{p}_i = \sigma\!\left(\frac{z_{\text{mix}}(x_i) + \beta_0 + \beta_{a(i)} + \beta_{r(i)}}{\exp(\operatorname{clip}(\gamma_0 + \gamma_{a(i)} + \gamma_{r(i)}, -0.8, 0.8))}\right).
+\end{equation}
+Parameters $\theta = \{\mathbf{W}_g, \beta_0, \boldsymbol{\beta}, \gamma_0, \boldsymbol{\gamma}\}$ are optimized via L-BFGS-B initialized on a smooth prior $[0.30, 0.35, 0.25, 0.10]$ minimizing:
+\begin{equation}
+\label{eq:cal_loss}
+\begin{aligned}
+    \mathcal{L}(\theta) &= \text{BCE}(y, \hat{p}) + \lambda_B \text{Brier}(y, \hat{p}) \\
+    &\quad + \frac{\lambda_F}{|\mathcal{A}|}\sum_{a \in \mathcal{A}} \big(\tilde{\text{TPR}}_a(\hat{p}) - \tilde{\text{TPR}}_{\text{all}}(\hat{p})\big)^2 \\
+    &\quad + \lambda_S \|\theta_{\text{cal}}\|_2^2 + \lambda_W \|\mathbf{W}_{g,1:}\|_2^2,
+\end{aligned}
+\end{equation}
+with $\lambda_B=0.15, \lambda_F=0.05, \lambda_S=0.04, \lambda_W=0.01$, and steep sigmoid recall proxy $\tilde{\text{TPR}}(\hat{p}) = \mathbb{E}[\sigma(15(\hat{p}-\tau_{0.85})) \mid y=1]$. Regularization anchors rare subgroups while enabling accurate log-odds combination.
+
+\subsection{Capacity-Constrained Budgeted Equalized Opportunity Triage}
+Given a fixed hospital operational capacity $K=0.15$ (15\% of discharges flagged), a global quantile threshold $\tau_{\text{glob}} = Q_{1-K}(\hat{p})$ yields target overall recall $R^* = \mathbb{P}(\hat{p} \ge \tau_{\text{glob}} \mid y=1)$. For each intersectional stratum $s \in \text{AgeTier} \times \{\text{MissingRace}, \text{KnownRace}\}$ learned on training-fold probabilities, we compute raw stratum cutoffs $\tau_s^{\text{raw}}$:
+\begin{equation}
+    \tau_s^{\text{raw}} =
+    \begin{cases}
+        \tau_{\text{glob}} - 0.040, & \texttt{lt20}\in s,\\
+        \operatorname{clip}\!\bigl(0.75\,Q_{1-R^*}(\hat{p}_{s,y=1})\\
+        \quad{}+0.25\,\tau_{\text{glob}},\,\tau_{\text{glob}}\!-\!0.055,\\
+        \quad\tau_{\text{glob}}\!+\!0.045\bigr), & n_{s,1}\ge 80,\\
+        \tau_{\text{glob}} - 0.045\,\mathbb{I}(\text{Missing}\in s), & \text{otherwise.}
+    \end{cases}
+\end{equation}
+Finally, a 30-step bisection solves for the unique global shift $\delta \in [-0.10, 0.10]$ such that $\frac{1}{N_{\text{tr}}} \sum_i \mathbb{I}(\hat{p}_i \ge \tau_{s(i)}^{\text{raw}} + \delta) = K$, guaranteeing strict operational budget adherence on unseen test folds. Importantly, \texttt{MissingRace} (\texttt{race = ?}, $N=2{,}234$) is an administrative documentation artifact rather than a biological or self-identified demographic race group; accordingly, the fairness target for this stratum is equitable triage for under-documented patients rather than biological race. All subgroup fairness and calibration-slope audits enforce a pre-specified minimum-events threshold of $\ge 40$ \texttt{<30} events per stratum, excluding \texttt{[0--10)} ($N=160$, $3$ events) from 9-tier age reporting ($99{,}183$ encounters across 9 age tiers) while retaining all $99{,}343$ encounters in overall cohort metrics.
+
+\subsection{Hyperparameter Selection and Leakage Control}
+\label{sec:hyperparam_leakage}
+To prevent optimistic overfitting from model selection, all base expert hyperparameters (LightGBM, XGBoost, CatBoost, and Clinical-MLP) were fixed a priori from established tabular-learning defaults and domain literature rather than tuned on outer test folds. Within each outer \texttt{StratifiedGroupKFold} training partition, target and frequency encodings are fitted strictly inside the training fold (via inner 5-fold \texttt{StratifiedGroupKFold}), and an inner 3-fold \texttt{StratifiedGroupKFold} is used solely to generate unbiased expert OOF logits for training the context router, additive subgroup calibration head, and budgeted EO thresholds. No outer-fold labels, test predictions, or early-stopping signals are ever used for hyperparameter tuning or checkpoint selection. We disclose that the structural decision to prune the 16-d TF-IDF+SVD discharge block (\texttt{svd\_dim=0} vs.\ \texttt{svd\_dim=16}) was informed by 5-fold OOF comparison on the base pipeline; because full nested cross-validation across outer folds was not run due to fixed a priori hyperparameters and computational cost ($\approx 32$\,min per 5-fold run), we treat the unpruned \texttt{svd\_dim=16} configuration ($0.6838$ AUROC, $0.2373$ PR-AUC, $0.0014$ ECE, $0.256$ Age TPR Gap; Table~\ref{tab:ablations}) alongside the pruned base ($0.6852$) and \textbf{ClinFair-MoE+} ($0.6873$) models as a direct sensitivity check confirming that all discrimination and equity conclusions remain unchanged.
+
+% ==============================================================================
+\section{Experimental Results on UCI 296}
+% ==============================================================================
+
+\subsection{Quantifying Leakage Inflation vs.\ Strict Patient-Grouped Benchmarks}
+Our controlled leakage test demonstrates why patient-disjoint evaluation is non-negotiable: training a standard Random Forest on UCI 296 with \textbf{pre-split SMOTE + row-level \texttt{StratifiedKFold}} produces a Fold-1 AUROC of \textbf{\texttt{0.9589}}, whereas enforcing \textbf{\texttt{StratifiedGroupKFold} (\texttt{patient\_nbr}) + strictly in-fold SMOTE} lowers true generalization AUROC to \textbf{\texttt{0.6060}}. All subsequent experiments enforce strict patient separation.
+
+\subsection{Main Discrimination, Calibration, Fairness, and DeLong Significance}
+Table~\ref{tab:main_results} summarizes 5-fold out-of-fold results across clinical, deep learning, fairness, base MoE, standalone expert, and ClinFair-MoE+ configurations ($N=99{,}343$), illustrated in Figure~\ref{fig:roc_pr_cal} and Figure~\ref{fig:master_eicu}(a).
+
+\begin{table}[tp]
+\centering
+\caption{5-Fold Patient-Disjoint Benchmark on UCI 296 Valid Cohort ($N=99{,}343$ Encounters, $69{,}990$ Patients)}
+\label{tab:main_results}
+\footnotesize\setlength{\tabcolsep}{3.6pt}
+\fitto{\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Model / Baseline & AUROC & PR-AUC & Brier & \shortstack{Global\\ECE} & \shortstack{Max Age\\ECE} & \shortstack{Max Race\\ECE} & \shortstack{Flag\\(\%)} & \shortstack{Min Age\\TPR} & \shortstack{Age TPR\\Gap} & \shortstack{Miss-Race\\TPR} \\
+\midrule
+Modified LACE Index \cite{vanwalraven2010lace} & 0.5626 & 0.1380 & 0.1004 & \textbf{0.0004} & 0.0356 & 0.0245 & 15.28 & 0.075 & \textbf{0.154}$^\dagger$ & 0.128 \\
+PyTorch TabularResNet \cite{gorishniy2021revisiting} & 0.6637 & 0.2182 & 0.0973 & 0.0175 & --- & --- & 15.00 & 0.143 & 0.510 & 0.149 \\
+PyTorch TabTransformer \cite{huang2020tabtransformer} & 0.6764 & 0.2273 & 0.0960 & 0.0014 & 0.0178 & 0.0182 & 15.00 & 0.221 & 0.364 & 0.069 \\
+Kamiran--Calders Reweighing \cite{kamiran2012data} & 0.6807 & 0.2374 & 0.0955 & 0.0022 & --- & --- & 15.00 & 0.185 & 0.451 & 0.128 \\
+Fairlearn ThresholdOptimizer \cite{bird2020fairlearn} & --- & --- & --- & --- & --- & --- & 33.02$^\ddagger$ & 0.396 & 0.279 & 0.351 \\
+\midrule
+Base ClinFair-MoE (w/ 16-d SVD) & 0.6838 & 0.2373 & 0.0954 & 0.0014 & 0.0165 & 0.0155 & 15.26 & 0.244 & \textbf{0.256} & 0.202 \\
+Base ClinFair-MoE (Pruned $P=84$) & 0.6852 & 0.2391 & 0.0953 & 0.0015 & \textbf{0.0150} & 0.0210 & 15.13 & \textbf{0.256} & 0.265 & 0.218 \\
+\midrule
+Expert 1: Global-LGBM & \shortstack{0.6851\\{\scriptsize[0.6789, 0.6911]}} & \shortstack{0.2403\\{\scriptsize[0.2300, 0.2493]}} & \shortstack{0.0952\\{\scriptsize[0.0936, 0.0968]}} & 0.0022 & 0.0198 & 0.0155 & 15.00 & 0.150 & 0.477 & 0.122 \\
+Expert 2: Pairwise-XGB (Cat.) & 0.6852 & 0.2408 & 0.0952 & 0.0007 & 0.0165 & \textbf{0.0104} & 15.00 & 0.218 & 0.388 & 0.112 \\
+Expert 3: HighCard Eq-CatBoost & 0.6832 & 0.2419 & 0.0952 & 0.0022 & 0.0210 & 0.0148 & 15.00 & 0.175 & 0.418 & 0.149 \\
+Expert 4: Clinical-MLP & 0.6653 & 0.2199 & 0.0967 & 0.0111 & 0.0300 & 0.0199 & 15.00 & 0.195 & 0.373 & 0.138 \\
+Naive 4-Expert Avg & 0.6861 & 0.2433 & 0.0951 & 0.0021 & 0.0191 & 0.0134 & 15.00 & 0.175 & 0.444 & 0.128 \\
+ClinFair-MoE+ (Global 15\%) & \shortstack{\textbf{0.6873}\\{\scriptsize[0.6808, 0.6931]}} & \shortstack{\textbf{0.2446}\\{\scriptsize[0.2343, 0.2541]}} & \shortstack{\textbf{0.0950}\\{\scriptsize[0.0934, 0.0965]}} & 0.0015 & 0.0164 & 0.0154 & 15.00 & 0.175 & 0.448 & 0.128 \\
+\textbf{ClinFair-MoE+ (Budgeted EO, Ours)} & \shortstack{\textbf{0.6873}\\{\scriptsize[0.6808, 0.6931]}} & \shortstack{\textbf{0.2446}\\{\scriptsize[0.2343, 0.2541]}} & \shortstack{\textbf{0.0950}\\{\scriptsize[0.0934, 0.0965]}} & 0.0015 & 0.0164 & 0.0154 & \textbf{14.92} & 0.244 & \textbf{0.256} & \textbf{0.319} \\
+\bottomrule
+\end{tabular}}
+\begin{tablenotes}
+\small
+\item CIs are 95\% patient-clustered bootstrap intervals (1,000 resamples, resampling \texttt{patient\_nbr}); paired AUROC difference for ClinFair-MoE+ vs.\ Global-LGBM is $+0.0022$ ($95\%$ CI $0.0011$--$0.0033$). $^\dagger$ Modified LACE exhibits uniformly low recall across all ages ($0.075$--$0.229$), yielding a narrow gap at severe under-detection. $^\ddagger$ Unbudgeted Fairlearn EO doubles the intervention budget ($33.02\%$ flagged). Exact DeLong tests for ClinFair-MoE+ ($0.6873$): $Z=3.85, p=0.000117$ (Holm-adjusted $p=0.000352$) vs.\ Base ClinFair-MoE ($0.6852$); $Z=3.74, p=0.000185$ (Holm-adjusted $p=0.000370$) vs.\ Global-LGBM ($0.6851$); $Z=4.09, p=4.39 \times 10^{-5}$ (Holm-adjusted $p=0.000176$) vs.\ Pairwise-XGB ($0.6852$); $Z=8.29, p=1.09 \times 10^{-16}$ (Holm-adjusted $p=5.44 \times 10^{-16}$) vs.\ HighCard Eq-CatBoost; $Z=14.87, p=4.80 \times 10^{-50}$ (Holm-adjusted $p=3.36 \times 10^{-49}$) vs.\ Clinical-MLP; $Z=2.87, p=0.0041$ (Holm-adjusted $p=0.0041$) vs.\ Naive Avg; $Z=11.02, p=3.22 \times 10^{-28}$ (Holm-adjusted $p=1.93 \times 10^{-27}$) vs.\ TabTransformer. Fairlearn ThresholdOptimizer returns hard group-wise labels rather than continuous scores, so AUROC is not defined for that row. Subgroup ECE is not reported for the deep baselines, for which per-group probability outputs were not retained.
+\end{tablenotes}
+\end{table}
+
+\begin{figure}[tp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig2_roc_pr_calibration.pdf}
+    \caption{Out-of-fold discrimination and calibration: (a) ROC curves, (b) Precision--Recall curves against $11.39\%$ base prevalence, and (c) 10-bin reliability diagram.}
+    \label{fig:roc_pr_cal}
+\end{figure}
+
+ClinFair-MoE+ attains the highest overall AUROC (\texttt{0.6873}, 95\% patient-clustered CI \texttt{0.6808--0.6931}), PR-AUC (\texttt{0.2446}, 95\% CI \texttt{0.2343--0.2541}), and lowest Brier score (\texttt{0.0950}, 95\% CI \texttt{0.0934--0.0965}) across every benchmark model—surpassing clinical LACE (\texttt{+0.1247}), PyTorch TabularResNet (\texttt{+0.0236}), PyTorch TabTransformer (\texttt{+0.0109}, Holm $p<10^{-15}$), Kamiran--Calders (\texttt{+0.0066}), Base ClinFair-MoE (\texttt{+0.0021}, DeLong $Z=3.85, p=0.000117$, Holm-adjusted $p=0.000352$), Global-LGBM (AUROC difference \texttt{+0.0022}, 95\% CI \texttt{0.0011--0.0033}; DeLong $Z=3.74, p=0.000185$, Holm-adjusted $p=0.000370$), Pairwise-XGB ($Z=4.09, p=4.39\times 10^{-5}$, Holm-adjusted $p=0.000176$), HighCard Eq-CatBoost (Holm $p<10^{-15}$), Clinical-MLP (Holm $p<10^{-15}$), and Naive Expert Averaging ($Z=2.87, p=0.0041$, Holm-adjusted $p=0.0041$). Simultaneously, while Global-LGBM leaves severe subgroup disparities (\texttt{Age TPR Gap = 0.477}, \texttt{Missing-Race TPR = 0.122}), ClinFair-MoE+ cuts \texttt{Age TPR Gap} by \textbf{$46.2\%$} (\texttt{0.256}), lifts \texttt{Min Age TPR} to \texttt{0.244} (\textbf{$+62.7\%$}), and elevates \texttt{Missing-Race TPR} by \textbf{$+160.9\%$} (\texttt{0.319}) while remaining strictly under the $15\%$ nurse cap (\texttt{14.92\%}). Across the five patient-grouped folds, ClinFair-MoE+ shows consistent fold-level performance averaging $0.6873 \pm 0.0050$ AUROC (folds: $0.6803, 0.6922, 0.6838, 0.6906, 0.6895$), $0.2464 \pm 0.0120$ PR-AUC, and $0.0950 \pm 0.0006$ Brier score.
+
+\subsection{Subgroup Cost Trade-Off Audit (TPR, FPR, PPV, Equalized Odds)}
+To examine whether redistributing triage capacity toward neglected subgroups inflates false alarms, Table~\ref{tab:subgroup_tradeoff} reports per-stratum \texttt{Flag\%}, \texttt{TPR}, \texttt{FPR}, \texttt{PPV}, and \texttt{ECE} alongside overall \texttt{Equalized Odds}. Across all 99,343 encounters, overall recall (\texttt{0.331} vs.\ \texttt{0.333}), false-positive rate (\texttt{0.126} vs.\ \texttt{0.127}), and positive predictive value (\texttt{0.2525} vs.\ \texttt{0.2526}) remain essentially invariant, while PPV actually rises slightly in both \texttt{Caucasian} (\texttt{0.257} vs.\ \texttt{0.256}) and \texttt{AfricanAmerican} (\texttt{0.237} vs.\ \texttt{0.235}) stays with lower ECE. On \texttt{Missing Race} (\texttt{N=2{,}234}), alignment lifts recall more than $2.6$-fold (\texttt{0.122} $\rightarrow$ \texttt{0.319}) with lower calibration error (\texttt{0.0040} $\rightarrow$ \texttt{0.0037}). Across age and race groups, \texttt{Age Equalized Odds Gap} drops \texttt{0.477} $\rightarrow$ \texttt{0.256}, \texttt{Age FPR Gap} shrinks \texttt{0.135} $\rightarrow$ \texttt{0.083}, and \texttt{Race TPR Gap} falls by $68.8\%$ (\texttt{0.302} $\rightarrow$ \texttt{0.094}; Figure~\ref{fig:subgroups} and Figure~\ref{fig:dca}(b)). Across gender strata and the 21 intersectional $\text{Age}\times\text{Race}$ cells with $\ge 40$ events (excluding \texttt{[0--10)} and 33 sparser cells plus \texttt{Unknown/Invalid} gender [$N=3, 0$ events] marked insufficient events; Table~\ref{tab:intersectional_gender}), \textbf{ClinFair-MoE+} preserves balanced gender performance (\texttt{Female} TPR $0.3371$, \texttt{Male} TPR $0.3234$, Male ECE $0.0015$ vs.\ $0.0039$) and cuts the intersectional $\text{Age}\times\text{Race}$ TPR gap by $43.5\%$ ($0.5995$ [$95\%$ CI $0.4847$--$0.7399$] $\rightarrow$ $0.3388$ [$0.2441$--$0.5310$]; FPR gap $0.1257$ [$0.1015$--$0.1961$] $\rightarrow$ $0.1699$ [$0.1330$--$0.2308$]). In a secondary sensitivity analysis excluding \texttt{Missing-Race} encounters (\texttt{Known-Race} cohort, $N=97{,}109$, $11{,}126$ events; \texttt{known\_race\_sensitivity.json}), all main conclusions hold: relative to Global-LGBM, \textbf{ClinFair-MoE+} achieves higher AUROC ($0.6875$ vs.\ $0.6853$), higher PR-AUC ($0.2461$ vs.\ $0.2416$), lower Brier ($0.0954$ vs.\ $0.0957$), higher \texttt{Min Age TPR} ($0.247$ vs.\ $0.150$), a $46.7\%$ smaller \texttt{Age TPR Gap} ($0.258$ vs.\ $0.484$), and a $25.4\%$ smaller known-race \texttt{Race TPR Gap} ($0.094$ vs.\ $0.126$). While post-hoc \texttt{Budgeted EO} is our primary empirical operating point, hospitals requiring a single uniform cutoff can deploy the in-processing \texttt{Smooth-EO} variant (Section~\ref{sec:mitigations}, Table~\ref{tab:deploy_matrix}), which achieves comparable equity (\texttt{Age TPR Gap} $0.244$--$0.295$, \texttt{Missing-Race TPR} $0.255$--$0.335$, AUROC $0.6835$--$0.6865$) without group-specific inference thresholds.
+
+\begin{table}[tp]
+\centering
+\caption{Subgroup Clinical Trade-Off and Equalized Odds Summary (15\% Capacity)}
+\label{tab:subgroup_tradeoff}
+\small\setlength{\tabcolsep}{7pt}
+\fitto{\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Stratum & Method & Flag\% & TPR & FPR & PPV & ECE \\
+\midrule
+Age \texttt{[10-20)} ($N=690$) & LGBM / MoE+ & 4.8 / \textbf{10.9} & 0.150 / \textbf{0.275} & 0.042 / 0.098 & 0.182 / 0.147 & 0.0091 / 0.0101 \\
+Age \texttt{[20-30)} ($N=1,649$) & LGBM / MoE+ & 24.1 / 17.6 & 0.627 / 0.500 & 0.176 / \textbf{0.122} & 0.373 / \textbf{0.407} & 0.0198 / \textbf{0.0164} \\
+Age \texttt{[80-90)} ($N=16,434$) & LGBM / MoE+ & 16.1 / \textbf{18.7} & 0.291 / \textbf{0.324} & 0.142 / 0.168 & 0.227 / 0.218 & 0.0066 / \textbf{0.0025} \\
+Age \texttt{[90-100)} ($N=2,589$) & LGBM / MoE+ & 11.0 / \textbf{14.9} & 0.211 / \textbf{0.244} & 0.096 / 0.136 & 0.229 / 0.195 & 0.0172 / \textbf{0.0147} \\
+\midrule
+Caucasian ($N=74,220$) & LGBM / MoE+ & 15.1 / 14.9 & 0.335 / 0.333 & 0.127 / \textbf{0.125} & 0.256 / \textbf{0.257} & 0.0027 / \textbf{0.0018} \\
+AfricanAm. ($N=18,772$) & LGBM / MoE+ & 16.2 / 15.6 & 0.333 / 0.322 & 0.140 / \textbf{0.135} & 0.235 / \textbf{0.237} & 0.0054 / \textbf{0.0026} \\
+Missing Race ($N=2,234$) & LGBM / MoE+ & 5.7 / \textbf{15.8} & 0.122 / \textbf{0.319} & 0.051 / 0.143 & 0.180 / 0.170 & 0.0040 / \textbf{0.0037} \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Cohort Summary (LGBM $\rightarrow$ MoE+)}} & 15.00$\rightarrow$14.92 & \multicolumn{4}{l@{}}{Recall 0.333$\rightarrow$0.331, FPR 0.127$\rightarrow$0.126, PPV 0.253$\rightarrow$0.252} \\
+\multicolumn{2}{@{}l}{\textbf{Equity Gaps (LGBM $\rightarrow$ MoE+)}} & \multicolumn{5}{l@{}}{Age EqOdds \textbf{0.477$\rightarrow$0.256}, Age FPR \textbf{0.135$\rightarrow$0.083}, Race TPR \textbf{0.302$\rightarrow$0.094}} \\
+\bottomrule
+\end{tabular}}
+\begin{tablenotes}
+\small
+\item The \texttt{[0--10)} stratum ($N=160$, $3$ events) was excluded from subgroup fairness/calibration analyses because of insufficient events ($<40$); it is included in all overall metrics ($N=99{,}343$, yielding $99{,}183$ encounters across 9 age tiers).
+\end{tablenotes}
+\end{table}
+
+\begin{table}[tp]
+\centering
+\caption{Gender and Intersectional ($\text{Age}\times\text{Race}$, $\ge 40$ Events) Fairness Audit at 15\% Budget}
+\label{tab:intersectional_gender}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\fitto{\begin{tabular}{@{}llccccc@{}}
+\toprule
+Stratum / Summary ($N$, Events) & Method & Flag\% & TPR & FPR & PPV & ECE \\
+\midrule
+Female ($53{,}454$, $6{,}128$) & LGBM / MoE+ & 15.35 / 15.43 & 0.3396 / 0.3371 & 0.1294 / 0.1306 & 0.2537 / 0.2505 & 0.0021 / \textbf{0.0020} \\
+Male ($45{,}886$, $5{,}186$) & LGBM / MoE+ & 14.59 / 14.33 & 0.3245 / 0.3234 & 0.1232 / \textbf{0.1203} & 0.2513 / \textbf{0.2551} & 0.0039 / \textbf{0.0015} \\
+Unknown/Invalid ($3$, $0$) & LGBM / MoE+ & 33.33 / 33.33 & \multicolumn{4}{c@{}}{Insufficient events ($<40$)} \\
+\midrule
+$\text{Age}\times\text{Race}$ Min Cell TPR & LGBM / MoE+ & \multicolumn{5}{l@{}}{$0.0980 \rightarrow \textbf{0.2353}$ (\texttt{[70--80) x Missing}, $51$ events)} \\
+$\text{Age}\times\text{Race}$ TPR Gap (21 cells) & LGBM / MoE+ & \multicolumn{5}{l@{}}{$0.5995$ [$0.4847$--$0.7399$] $\rightarrow$ \textbf{0.3388} [$0.2441$--$0.5310$] ($-43.5\%$)} \\
+$\text{Age}\times\text{Race}$ FPR Gap (21 cells) & LGBM / MoE+ & \multicolumn{5}{l@{}}{$0.1257$ [$0.1015$--$0.1961$] $\rightarrow$ $0.1699$ [$0.1330$--$0.2308$]} \\
+\bottomrule
+\end{tabular}}
+\begin{tablenotes}
+\small
+\item 33 of 54 $\text{Age}\times\text{Race}$ cells ($<40$ events) and \texttt{[0--10)} ($N=160$) are excluded from gap extremes and labeled insufficient events in \texttt{intersectional\_fairness.csv}. CIs are 95\% patient-clustered bootstrap (1,000 resamples).
+\end{tablenotes}
+\end{table}
+
+\begin{figure}[tp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig3_subgroup_fairness_and_calibration.pdf}
+    \caption{Subgroup equity and calibration comparison across (a) age-bracket TPR at 15\% capacity, (b) age-bracket calibration error (ECE), and (c) race categories including \texttt{Missing} documentation.}
+    \label{fig:subgroups}
+\end{figure}
+
+\subsection{TRIPOD+AI Calibration Hierarchy: Calibration-in-the-Large and Slopes}
+Following the TRIPOD+AI and Van Calster calibration hierarchy \cite{vancalster2019calibration,collins2024tripodai}, Table~\ref{tab:calib_hierarchy} and Figure~\ref{fig:calib_slopes} report maximum-likelihood Calibration-in-the-Large (CITL, ideal $0.00$) and logistic Calibration Slope (ideal $1.00$) with exact Fisher-Information $95\%$ confidence intervals. Globally, \textbf{ClinFair-MoE+} achieves near-exact zero intercept (\textbf{CITL $= -0.0007$}, $95\%$ CI: $-0.0209$ to $+0.0194$) and well-centered slope (\textbf{Slope $= 1.0336$}, $95\%$ CI: $1.0041$ to $1.0632$). By contrast, individual experts display characteristic miscalibration tendencies: \texttt{Clinical-MLP} exhibits sharp tail over-extremity (\texttt{Slope = 0.8037} [$0.7770, 0.8304$]) while \texttt{Global-LGBM (raw)} drifts slightly upward in CITL ($+0.0217$ [$0.0015, 0.0419$]). Across all 15 demographic strata ($N \ge 600$ and events $\ge 40$, Figure~\ref{fig:calib_slopes}), ClinFair-MoE+ maintains superior or tighter slope stability than out-of-fold Isotonic LightGBM in pediatric/adolescent \texttt{[10--20)} ($0.952$ vs.\ $0.765$), octogenarian \texttt{[80--90)} ($0.955$ vs.\ $0.894$), \texttt{AfricanAmerican} ($0.960$ vs.\ $0.911$), \texttt{Other} ($0.990$ vs.\ $0.907$), and \texttt{Missing Race} ($0.906$ vs.\ $0.893$, \texttt{CITL = -0.026}), while still showing mild slope attenuation in extreme nonagenarian encounters \texttt{[90--100)} ($0.789$).
+
+\begin{table}[tp]
+\centering
+\caption{Global Logistic Calibration-in-the-Large (CITL) and Calibration Slope Hierarchy (UCI 296, $N=99{,}343$)}
+\label{tab:calib_hierarchy}
+\small\setlength{\tabcolsep}{7.5pt}
+\fitto{\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & AUROC & Brier & CITL (95\% CI; ideal $0.0$) & Calib.\ Slope (95\% CI; ideal $1.0$) \\
+\midrule
+Modified LACE Score & 0.5626 & 0.1004 & $+0.0000$ ($-0.0196, +0.0196$) & $0.9975$ ($0.9117, 1.0833$) \\
+PyTorch TabTransformer & 0.6764 & 0.0960 & $+0.0069$ ($-0.0131, +0.0270$) & $1.0115$ ($0.9807, 1.0422$) \\
+Clinical-MLP (Expert 4 logit) & 0.6653 & 0.0967 & $-0.0061$ ($-0.0263, +0.0141$) & $0.8037$ ($0.7770, 0.8304$) \\
+HighCard Eq-CatBoost (Expert 3 logit) & 0.6832 & 0.0952 & $+0.0147$ ($-0.0055, +0.0348$) & $1.0173$ ($0.9877, 1.0469$) \\
+Pairwise-XGB (Expert 2 logit) & 0.6852 & 0.0952 & $+0.0009$ ($-0.0193, +0.0210$) & $0.9901$ ($0.9614, 1.0188$) \\
+Global-LGBM (raw logit) & 0.6851 & 0.0952 & $+0.0217$ ($+0.0015, +0.0419$) & $0.9843$ ($0.9557, 1.0129$) \\
+OOF-Isotonic LightGBM & 0.6836 & 0.0952 & $-0.0002$ ($-0.0203, +0.0200$) & $0.9770$ ($0.9482, 1.0059$) \\
+\textbf{ClinFair-MoE+ (Ours)} & \textbf{0.6873} & \textbf{0.0950} & \textbf{$-0.0007$ ($-0.0209, +0.0194$)} & \textbf{$1.0336$ ($1.0041, 1.0632$)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[tp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig11_subgroup_calibration_slopes.pdf}
+    \caption{Subgroup calibration hierarchy across 9 age tiers ($N=99{,}183$; excluding \texttt{[0--10)} with $N=160$, $3$ events) and 6 race strata ($N=99{,}343$): (a) logistic calibration slopes and (b) calibration-in-the-large intercepts with $95\%$ confidence intervals comparing \textbf{ClinFair-MoE+} against OOF-Isotonic LightGBM.}
+    \label{fig:calib_slopes}
+\end{figure}
+
+\subsection{Intersectional Bootstrap CIs, Budget Pareto, Subgroup NRI, and Decision Curve Analysis}
+Across $1{,}000$ patient-clustered bootstrap resamples, ClinFair-MoE+ reduces the intersectional $\text{AgeTier} \times \text{Race}$ TPR gap ($21$ cells with $\ge 40$ events) from $0.5995$ ($95\%$ CI $0.4847$--$0.7399$) under Global-LGBM to $0.3388$ ($0.2441$--$0.5310$), lifts marginal \texttt{Min Age TPR} from $0.150$ ($0.049$--$0.233$) to $0.244$ ($0.143$--$0.286$), and raises \texttt{Missing-Race TPR} from $0.122$ ($0.074$--$0.180$) to $0.319$ ($0.250$--$0.391$).
+
+Varying hospital triage capacity $K \in \{5\%, 10\%, \dots, 30\%\}$ (Figure~\ref{fig:pie_bar_audit}(c) and 2D equity heatmap Figure~\ref{fig:3d_landscape}(a)) confirms consistent equity dominance without recall erosion: at $K=25\%$, overall recall remains virtually matched ($0.472$ vs.\ $0.473$), while \texttt{Age TPR Gap} drops $0.503 \rightarrow 0.239$ and \texttt{Missing-Race TPR} nearly doubles $0.261 \rightarrow 0.511$; at $K=30\%$, \texttt{Age TPR Gap} reaches $0.203$ and \texttt{Missing-Race TPR} hits $0.596$. At the primary $K=15\%$ operating point, patient-level \textbf{Net Reclassification Improvement (NRI)} relative to Global-LGBM is strongly positive in all neglected cohorts: \texttt{Missing Race} ($N=2{,}234$) gains $+0.1968$ event NRI ($+0.1054$ total NRI), \texttt{[10--20)} ($N=690$) gains $+0.1250$ event NRI ($+0.0681$ total NRI), \texttt{[80--90)} gains $+0.0339$ ($+0.0084$ total), and \texttt{[90--100)} gains $+0.0325$ event NRI. Clinical Decision Curve Analysis (Figure~\ref{fig:dca}(a)) confirms the highest net clinical benefit in our evaluation across $p_t \in [0.05, 0.25]$ (e.g., at $p_t=0.10$: $+0.03654$ vs.\ LGBM $+0.03620$, TabTransformer $+0.03491$, LACE $+0.01959$, Treat-All $+0.01543$; at $p_t=0.12$: $+0.02830$ vs.\ LGBM $+0.02772$, TabTransformer $+0.02586$, LACE $+0.00675$, Treat-All $-0.00695$). Figure~\ref{fig:3d_landscape}(b) summarizes the accuracy--equity--documentation Pareto frontier, placing ClinFair-MoE+ in the top-accuracy, low-gap, highest Missing-Race TPR region across all baselines.
+
+\begin{figure}[tp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig9_3d_pareto_and_model_landscape.pdf}
+    \caption{Two-dimensional colorblind-safe clinical trade-off visualizations: (a) heatmap of \texttt{Age TPR Gap} across intervention capacity $K \in [5\%,30\%]$ and Equalized Opportunity blend weight $w_{\text{eo}} \in [0,1]$, highlighting the $K=15\%, w_{\text{eo}}=0.75$ operating point; (b) joint frontier of \texttt{OOF AUROC} vs.\ \texttt{Age TPR Gap}, encoding \texttt{Missing-Race TPR} by both viridis color and marker size.}
+    \label{fig:3d_landscape}
+\end{figure}
+
+\begin{figure}[tp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig6_dca_and_tradeoff.pdf}
+    \caption{(a) Clinical Decision Curve Analysis across risk thresholds $p_t \in [4\%, 25\%]$ demonstrating superior net benefit over Modified LACE and TabTransformer; (b) Subgroup Recall (TPR) versus False-Alarm (FPR) trade-off across age tiers.}
+    \label{fig:dca}
+\end{figure}
+
+% ==============================================================================
+\section{Generalization, Explainability, Ablations, and Operational Mitigations}
+% ==============================================================================
+
+\subsection{Out-of-Distribution Stress Tests and External Multi-Cohort Evaluation}
+To test whether our MoE framework holds up beyond random cross-validation folds, we evaluated four domain shifts constructed inside UCI 296 alongside external readmission/next-stay cohorts and two cross-task generalizability benchmarks (Table~\ref{tab:external}, Figure~\ref{fig:master_eicu}(b)). Across all four internal UCI shifts, ClinFair-MoE maintained higher AUROC than global LightGBM: Care-Setting shift ($0.7002$ vs.\ $0.6909$), Payer/SES shift ($0.6679$ vs.\ $0.6599$, tightening \texttt{Age Gap} from $0.250$ to $0.107$), Pseudo-Temporal 70/30 split ($0.6624$ vs.\ $0.6598$, reducing \texttt{Age Gap} from $0.363$ to $0.180$), and Zero-Shot Cross-Racial transfer from \texttt{Caucasian} patients onto minority groups ($0.6836$ vs.\ $0.6823$).
+
+External evaluation revealed both the reach and the boundary conditions of cross-EHR transfer. Applying the UCI-trained pipeline zero-shot onto harmonized \texttt{eICU-CRD Demo} diabetes stays yielded $0.6950$ AUROC on the subsequent-stay proxy (\texttt{has\_next\_stay}, $0.7078$ PR-AUC vs.\ $0.3117$ for the LACE proxy). In contrast, direct zero-shot transfer onto ICU-only \texttt{MIMIC-IV/III Demo} 30-day readmission (\texttt{readmit\_30d}) subsets dropped to $0.4732$--$0.5433$ AUROC because only five to six variables overlapped between administrative ward discharges and critical-care records. When refitted cleanly under 5-fold patient-grouped cross-validation on \texttt{eICU-CRD Demo} ($N=2{,}280$) \cite{pollard2018eicu} for the \texttt{has\_next\_stay} readmission proxy, the adapted MoE improved AUROC from $0.6930$ to $0.7049$ ($0.6866 \rightarrow 0.7209$ on diabetes stays), cut ECE from $0.0320$ to $0.0210$, and narrowed \texttt{Age TPR Gap} from $0.195$ to $0.149$. As a cross-task generalizability check on distinct non-readmission clinical outcomes, the same modeling and EO calibration framework also scaled to population-level diabetes status classification in \texttt{UCI CDC BRFSS} (\texttt{Diabetes\_binary}, $N=253{,}680$, $0.8305$ AUROC, cutting \texttt{Age TPR Gap} $0.492 \rightarrow 0.292$) and preserved multi-site transfer for heart disease diagnosis (\texttt{num > 0}) across four hospitals in \texttt{UCI Heart Disease} leave-one-hospital-out validation ($0.7195$--$0.8797$).
+
+\begin{table}[tp]
+\centering
+\caption{Cross-Cohort OOD Generalization, External Readmission Evaluation, and Cross-Task Generalizability}
+\label{tab:external}
+\footnotesize\setlength{\tabcolsep}{4.5pt}
+\fitto{\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+Domain Shift / External Cohort & Outcome / Task & Test $N$ & Baseline AUROC & Evaluated AUROC & Equity / Note \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Internal UCI 296 Out-of-Distribution Shifts (30-Day Readmission)}} \\
+UCI Care-Setting Shift & 30-day readmission (\texttt{<30}) & 21,900 & 0.6909 & \textbf{0.7002} & LGBM $\rightarrow$ MoE \\
+UCI Payer / SES Shift & 30-day readmission (\texttt{<30}) & 50,793 & 0.6599 & \textbf{0.6679} & Age Gap 0.250$\rightarrow$0.107 \\
+UCI Temporal Shift (70/30) & 30-day readmission (\texttt{<30}) & 23,399 & 0.6598 & \textbf{0.6624} & Age Gap 0.363$\rightarrow$0.180 \\
+UCI Cross-Racial Shift & 30-day readmission (\texttt{<30}) & 24,903 & 0.6823 & \textbf{0.6836} & Age Gap 0.367$\rightarrow$0.336 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Panel A: External Readmission and Next-Stay Proxy Evaluation}} \\
+eICU-CRD Zero-Shot (Diabetes) & Next-stay proxy (\texttt{has\_next\_stay}) & 138 & 0.3117 (LACE) & \textbf{0.6950} & PR-AUC 0.7078 \\
+eICU-CRD Adapted CV (All Alive) & Next-stay proxy (\texttt{has\_next\_stay}) & 2,280 & 0.6930 & \textbf{0.7049} & Age Gap 0.195$\rightarrow$0.149 \\
+eICU-CRD Adapted CV (Diabetes) & Next-stay proxy (\texttt{has\_next\_stay}) & 185 & 0.6866 & \textbf{0.7209} & Age Gap 0.499$\rightarrow$0.377 \\
+MIMIC-IV Demo Zero-Shot (All) & 30-day readmission (\texttt{readmit\_30d}) & 260 & 0.6109 (LACE) & 0.5433 & Schema mismatch \\
+MIMIC-IV Demo Rich-Table CV & 30-day readmission (\texttt{readmit\_30d}) & 260 & 0.5433 (Zero-Shot) & \textbf{0.6928} (CatBoost) & 3-Exp MoE: 0.6613 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Panel B: Cross-Task Generalizability (Non-Readmission Outcomes)}} \\
+UCI CDC BRFSS Diabetes (5F CV) & Diabetes status (\texttt{Diabetes\_binary}) & 253,680 & 0.8303 & \textbf{0.8305} & Age Gap 0.492$\rightarrow$0.292 \\
+UCI Heart LOOCV (4 Hospitals) & Heart disease (\texttt{num > 0}) & 920 & --- & 0.720--0.880 & Multi-hospital LoO \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[tp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig7_master_baselines_and_eicu.pdf}
+    \caption{(a) 5-fold GroupKFold discrimination across clinical, deep tabular, fairness, and ClinFair-MoE models; (b) Domain-adapted 5-fold \texttt{Age TPR Gap} reduction on external \texttt{eICU-CRD Demo} ($N=2{,}280$).}
+    \label{fig:master_eicu}
+\end{figure}
+
+\subsection{Gating Interpretability and Clinical Feature Attributions}
+Fold-1 \texttt{TreeSHAP} analysis \cite{lundberg2020trees} identifies \texttt{discharge\_}\allowbreak\texttt{disposition\_id} (\texttt{0.1153} mean $|\text{SHAP}|$), \texttt{age\_x\_}\allowbreak\texttt{inpatient} (\texttt{0.0990}), \texttt{number\_inpatient} (\texttt{0.0965}), \texttt{te\_diag\_1\_}\allowbreak\texttt{3digit} (\texttt{0.0911}), \texttt{inpatient\_ratio} (\texttt{0.0847}), and \texttt{medical\_}\allowbreak\texttt{specialty} (\texttt{0.0770}) as dominant drivers, with \texttt{discharge\_}\allowbreak\texttt{disposition\_id} surging in importance for elderly \texttt{[80--100)} patients (\texttt{0.1307} vs.\ \texttt{0.0964} in \texttt{[20--40)}). Concurrently, Figure~\ref{fig:gating_cal} shows that the Fold-1 context softmax router smoothly prioritizes \texttt{HighCard-CatBoost} (\texttt{0.498}--\texttt{0.501}) alongside \texttt{Global-LGBM} (\texttt{0.292}--\texttt{0.299}), \texttt{Pairwise-XGB} (\texttt{0.146}--\texttt{0.148}), and \texttt{Clinical-MLP} (\texttt{0.058}--\texttt{0.059}), while subgroup calibration applies upward logit protection for \texttt{lt20} ($\beta=+0.0071$) and compensatory damping for \texttt{ge80} ($\beta=-0.0033$).
+
+\begin{figure}[tp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig4_gating_and_calibration_params.pdf}
+    \caption{(a) Context-conditioned gating weights across age tiers and (b) $L_2$-shrunk additive subgroup logit calibration shifts $\beta$.}
+    \label{fig:gating_cal}
+\end{figure}
+
+\subsection{Controlled Ablations, Multi-Seed Stability, and Computational Footprint}
+\label{sec:ablations}
+To isolate the contribution of each feature module and architectural stage, we conducted controlled knockout experiments under identical 5-fold patient-disjoint splits (Table~\ref{tab:ablations}, Figure~\ref{fig:ablations}). Removing group-safe target and frequency encodings caused the steepest drop in core discrimination ($0.6830 \rightarrow 0.6789$), followed by dropping the ICD-9 hierarchy and medication escalation block ($0.6817$). On the base view, pruning noisy 16-d TF-IDF+SVD discharge embeddings (\texttt{svd\_dim=0} vs.\ \texttt{svd\_dim=16}) lifted core AUROC from $0.6838$ ($0.2373$ PR-AUC, $0.0014$ ECE, $0.256$ Age TPR Gap) to $0.6852$—confirming as a sensitivity check that retaining \texttt{svd\_dim=16} leaves fairness and comparative conclusions unchanged—while expanding to heterogeneous pairwise interactions, native categorical XGBoost splits, and high-cardinality ordered CatBoost statistics lifted \textbf{ClinFair-MoE+} further to \textbf{0.6873} AUROC.
+
+Evaluating EO-matched architectural knockouts (Table~\ref{tab:ablations}, backed by \texttt{ablation\_stats\_}\allowbreak\texttt{moe\_plus.json}) clarifies which gains are statistically distinguishable from zero. Across 1,000-resample patient-clustered bootstrap CIs and paired DeLong tests against the full model, removing \texttt{Subgroup Calibration} ($\Delta\text{AUROC}=0.0000$, $Z=0.01, p=0.989$), \texttt{Dynamic Gating} ($-0.0001$, $Z=0.96, p=0.339$), or \texttt{Clinical-MLP} ($-0.0002$, $Z=1.10, p=0.272$) yields AUROC differences statistically indistinguishable from zero, while \texttt{w/o Pairwise-XGB} ($-0.0003$, $p=0.056$) and \texttt{w/o HighCard Eq-CatBoost} ($-0.0007$, $p=0.071$) show modest, borderline effects; only replacing the learned router/calibrator with \texttt{Naive 4-Expert Avg} incurs a statistically significant AUROC loss ($-0.0011$, $95\%$ CI $0.0003$--$0.0018$, $Z=2.87, p=0.0041$). In benchmark timing on Fold-1 held-out discharges, the full four-expert \textbf{ClinFair-MoE+} pipeline scored $1{,}000$ patients in \textbf{139.23\,$\pm$\,2.52\,ms} on CPU ($\approx 0.14$\,ms per patient), confirming low-latency hospital deployment without GPU hardware.
+
+\paragraph{Interpretation} Three honest takeaways emerge from these knockouts. First, the subgroup-calibration head contributes only a small incremental gap reduction ($0.264 \rightarrow 0.256$) beyond the budgeted EO post-processor and costs a negligible cohort-level ECE increase ($0.0015$ vs.\ $0.0009$ without it); because its design target is stratified reliability (worst-stratum slope and CITL; Table~\ref{tab:calib_hierarchy}) rather than global ECE minimization, we report this global-versus-stratum trade-off explicitly. Second, \texttt{Clinical-MLP} contributes little to discrimination ($-0.0002$ AUROC, $p=0.272$) and slightly lowers \texttt{Missing-Race TPR} ($0.319$ vs.\ $0.330$ without MLP); as a 3-expert sensitivity check (\texttt{LGBM + XGB + CatBoost}), removing MLP achieves $0.6871$ AUROC ($95\%$ CI $0.6805$--$0.6931$), $0.2445$ PR-AUC, $0.0003$ ECE, $0.257$ \texttt{Age TPR Gap}, and $0.330$ \texttt{Missing-Race TPR}, demonstrating statistical non-inferiority. Third, the 4-expert design's primary value is robustness and calibration stability across heterogeneous learners rather than a large AUROC gain over individual tree experts.
+
+To verify that final \textbf{ClinFair-MoE+} performance is not an artifact of a single outer split seed, we repeated the full 5-fold pipeline across three independent random seeds ($\{42, 100, 2026\}$; 15 outer folds total, varying outer \texttt{StratifiedGroupKFold}, inner 3-fold/5-fold splits, and expert seeds; Table~\ref{tab:seed_stability}). Across seeds, \textbf{ClinFair-MoE+} averaged $0.6862 \pm 0.0010$ AUROC, $0.2440 \pm 0.0006$ PR-AUC, and $0.0950 \pm 0.00004$ Brier score—improving upon the base pruned model's seed stability ($0.6839 \pm 0.0012$ AUROC) with sub-thousandth discrimination variance—while preserving equity at the $15\%$ capacity budget (\texttt{Age TPR Gap} $0.266 \pm 0.015$, \texttt{Min Age TPR} $0.238 \pm 0.012$, \texttt{Race TPR Gap} $0.088 \pm 0.019$, and \texttt{Missing-Race TPR} $0.305 \pm 0.020$).
+
+\begin{table}[tp]
+\centering
+\caption{3-Seed Stability of Final ClinFair-MoE+ (5-Fold Patient-Disjoint OOF per Seed)}
+\label{tab:seed_stability}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\fitto{\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Seed & AUROC & PR-AUC & Brier & \shortstack{Min Age\\TPR} & \shortstack{Age TPR\\Gap} & \shortstack{Race TPR\\Gap} & \shortstack{Miss-Race\\TPR} \\
+\midrule
+42 & 0.6873 & 0.2446 & 0.0950 & 0.244 & 0.256 & 0.094 & 0.319 \\
+100 & 0.6854 & 0.2436 & 0.0951 & 0.247 & 0.257 & 0.067 & 0.314 \\
+2026 & 0.6859 & 0.2437 & 0.0950 & 0.225 & 0.283 & 0.103 & 0.282 \\
+\midrule
+\textbf{Mean $\pm$ SD} & \textbf{0.6862 $\pm$ 0.0010} & \textbf{0.2440 $\pm$ 0.0006} & \textbf{0.0950 $\pm$ 0.00004} & \textbf{0.238 $\pm$ 0.012} & \textbf{0.266 $\pm$ 0.015} & \textbf{0.088 $\pm$ 0.019} & \textbf{0.305 $\pm$ 0.020} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[tp]
+\centering
+\caption{Controlled Feature and EO-Matched Architectural Knockout Ablations}
+\label{tab:ablations}
+\small\setlength{\tabcolsep}{5pt}
+\fitto{\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Ablation Variant & AUROC (95\% Patient CI) & DeLong $p$ vs.\ Full & PR-AUC & Global ECE & Min Age TPR & Age TPR Gap & Miss-Race TPR \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Feature-Module Progression (5-Fold GroupKFold)}} \\
+\quad Base w/o Group-Safe TE \& Freq & 0.6789 & --- & 0.2332 & 0.0014 & --- & --- & --- \\
+\quad Base w/o Hierarchy ICD-9 \& Med & 0.6817 & --- & 0.2363 & 0.0012 & --- & --- & --- \\
+Base ClinFair-MoE (w/ 16-d TF-IDF+SVD) & 0.6838 & --- & 0.2373 & 0.0014 & 0.244 & \textbf{0.256} & 0.202 \\
+Base Pruned ($P=84$, w/o SVD) & 0.6852 & $0.000117$ & 0.2391 & 0.0015 & \textbf{0.256} & 0.265 & 0.218 \\
+\textbf{Full ClinFair-MoE+ (+Pairwise/Cat/HighCard)} & \textbf{0.6873 (0.6808--0.6931)} & --- & \textbf{0.2446} & 0.0015 & 0.244 & \textbf{0.256} & 0.319 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{EO-Matched Architectural Knockouts (ClinFair-MoE+ Experts)}} \\
+\quad w/o Budgeted EO (Global 15\%) & \textbf{0.6873 (0.6808--0.6931)} & --- & \textbf{0.2446} & 0.0015 & 0.175 & 0.448 & 0.128 \\
+\quad w/o Subgroup Calib.\ (+EO) & \textbf{0.6873 (0.6808--0.6932)} & $0.989$ & \textbf{0.2446} & 0.0009 & 0.240 & 0.264 & 0.309 \\
+\quad w/o Dynamic Gating (+EO) & 0.6871 (0.6807--0.6931) & $0.339$ & 0.2445 & 0.0006 & 0.244 & \textbf{0.256} & 0.309 \\
+\quad w/o Clinical-MLP (+EO) [3-Expert] & 0.6871 (0.6805--0.6931) & $0.272$ & 0.2445 & \textbf{0.0003} & \textbf{0.247} & 0.257 & \textbf{0.330} \\
+\quad w/o Pairwise-XGB (+EO) & 0.6869 (0.6804--0.6928) & $0.056$ & 0.2445 & 0.0007 & \textbf{0.247} & 0.257 & 0.298 \\
+\quad w/o HighCard Eq-CatBoost (+EO) & 0.6866 (0.6804--0.6924) & $0.071$ & 0.2422 & 0.0005 & 0.240 & 0.268 & 0.303 \\
+\quad Naive 4-Expert Avg (+EO) & 0.6861 (0.6797--0.6919) & $0.0041$ & 0.2433 & 0.0021 & 0.244 & 0.261 & 0.287 \\
+\quad Naive 4-Expert Avg (Global 15\%) & 0.6861 (0.6797--0.6919) & $0.0041$ & 0.2433 & 0.0021 & 0.175 & 0.444 & 0.128 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[tp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig5_ablation_summary.pdf}
+    \caption{Controlled knockouts: (a) feature-module AUROC progression from base encodings to heterogeneous pairwise/categorical fusion, and (b) EO-matched architectural and triage ablation on \texttt{Age TPR Gap}.}
+    \label{fig:ablations}
+\end{figure}
+
+\subsection{Resolving Deployment Constraints: Single-Cutoff Smooth-EO, Rich MIMIC-IV Recovery, and Repeat Trajectories}
+\label{sec:mitigations}
+Three practical concerns often restrict clinical adoption of fairness-aware triage rules: hospital governance policies that forbid group-specific decision thresholds, domain breakdown on schema-incomplete external ICU records, and potential drift across recurring inpatient visits. We tested explicit solutions to each constraint (Figure~\ref{fig:mitigations}).
+
+First, where regulatory or EHR vendor constraints require \emph{one shared probability threshold} for all patients, replacing the fairness penalty in Eq.~(\ref{eq:cal_loss}) with a differentiable Smooth-EO penalty centered at $\tau_{\text{ref}}$ enables fair triage at a single uniform cutoff ($\approx 15\%$ flagged). Sweeping the Smooth-EO weight $\lambda_{\text{EO}} \in \{0.0, 0.25, 0.50, 1.00, 1.50, 3.00\}$ across our four upgraded experts steadily compressed \texttt{Age TPR Gap} ($0.477 \rightarrow 0.295 \rightarrow 0.276 \rightarrow 0.259 \rightarrow 0.247 \rightarrow 0.244$) and nearly tripled \texttt{Missing-Race TPR} ($0.112 \rightarrow 0.255 \rightarrow 0.293 \rightarrow 0.298 \rightarrow 0.324 \rightarrow 0.335$) while preserving discrimination (\texttt{AUROC} $0.6835$--$0.6865$).
+
+Second, the weak zero-shot \texttt{MIMIC-IV Demo} score ($0.5433$ AUROC) in Table~\ref{tab:external} proved to be an artifact of dropping rich ICU clinical streams rather than a failure of patient-grouped learning. Extracting native longitudinal \texttt{labevents}, \texttt{prescriptions} (including insulin orders), \texttt{icustays}, and ward \texttt{transfers} across $N=260$ live discharges ($95$ patients) under 5-fold patient-grouped CV restored strong predictability: AUROC rose from $0.5433$ to $0.6392$ (LGBM), $0.6430$ (XGBoost), $0.6928$ (CatBoost), and $0.6613$ (3-expert MoE), while PR-AUC climbed from $0.2270$ to $0.3923$--$0.4142$. At $N=260$, the gating router provides no advantage over a single regularized CatBoost, likely because router parameters cannot be reliably estimated at this sample size; we therefore report CatBoost as the MIMIC-IV reference and the 3-expert MoE as a sensitivity check.
+
+Third, ordering UCI 296 chronologically within each \texttt{patient\_nbr} isolates \texttt{1st Visit} ($N=69{,}990$, $8.98\%$ \texttt{<30}), \texttt{2nd Repeat Visit} ($N=16{,}341$, $14.16\%$), and \texttt{3rd+ Chronic Visits} ($N=13{,}012$, $20.87\%$). Even as baseline readmission risk more than doubles across repeat trajectories, ClinFair-MoE+ consistently lowers \texttt{Age TPR Gap} by $40.8\%$--$63.8\%$ relative to Global-LGBM at every stage ($0.162 \rightarrow 0.078$, $0.473 \rightarrow 0.171$, and $0.490 \rightarrow 0.290$).
+
+\begin{figure}[tp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig10_limitation_mitigations.pdf}
+    \caption{Empirical mitigations of benchmark limitations: (a) single-global-threshold recall equity controlled via in-processing $\lambda_{\text{EO}}$; (b) recovery of \texttt{MIMIC-IV Demo} discrimination when incorporating native longitudinal labs, pharmacy, and ICU transfers; and (c) sustained \texttt{Age TPR Gap} compression across repeat-visit patient trajectories.}
+    \label{fig:mitigations}
+\end{figure}
+
+% ==============================================================================
+\section{Discussion, Limitations, and Conclusion}
+% ==============================================================================
+\subsection{Principal Clinical and Methodological Findings}
+Two persistent contradictions have clouded hospital readmission prediction on UCI 296. The first is the gap between benchmark papers reporting AUROCs above $0.90$ and real clinical models plateauing near $0.68$--$0.69$. Our leakage audit explains this discrepancy quantitatively: when repeat encounters ($46.21\%$ of all admissions) are split by row and oversampled before cross-validation, a standard Random Forest scores $0.9589$ AUROC, yet enforcing patient-grouped validation with strictly in-fold SMOTE cuts true generalization to $0.6060$. Genuine clinical predictability on retrospective discharge EHRs is constrained near $0.687$ AUROC, and reporting inflated splits risks deploying brittle rules in live wards.
+
+The second contradiction is the assumption that a globally accurate model behaves fairly across subgroups. Under a realistic $15\%$ nurse-navigation budget, Global-LGBM ($0.6851$ AUROC) misses roughly five in six adolescent readmissions (\texttt{[10--20)} TPR $= 0.150$) and seven in eight discharges lacking race documentation (\texttt{Missing Race} TPR $= 0.122$). \textbf{ClinFair-MoE+} substantially reduces that trade-off: by combining compact base trees, pairwise categorical XGBoost splits, and ordered high-cardinality Equity-CatBoost with $L_2$ subgroup calibration and budgeted EO triage, it delivers the highest AUROC ($0.6873$, $95\%$ CI $0.6808$--$0.6931$; Holm-adjusted DeLong $p \le 0.000370$ vs.\ every tree expert and base MoE, Holm $p=0.0041$ vs.\ naive averaging), top PR-AUC ($0.2446$) and Brier score ($0.0950$), near-zero CITL ($-0.0007$), and well-centered slope ($1.0336$), while cutting \texttt{Age TPR Gap} by $46.2\%$ ($0.477 \rightarrow 0.256$), slashing \texttt{Race TPR Gap} by $68.8\%$ ($0.302 \rightarrow 0.094$), and raising \texttt{Missing-Race TPR} by $+160.9\%$ ($0.122 \rightarrow 0.319$) at unchanged overall recall ($0.331$) and PPV ($0.2525$).
+
+\subsection{Implications for Care-Management Operations}
+From a hospital implementation standpoint, our ablation and Smooth-EO findings offer clear design guidance. First, pairing a pruned $P_{\text{base}}=84$ base representation with explicit pairwise interaction views ($P_{\text{pair}}=98$) and native high-cardinality CatBoost ordering ($P_{\text{eff}}=102$, $\text{EPV}=110.9$) outperforms both noisy SVD text embeddings and single-view tree ensembles. Second, Decision Curve Analysis confirmed strictly superior net clinical benefit across $p_t \in [0.05, 0.25]$, with large positive event NRI in neglected cohorts (\texttt{+0.1968} for \texttt{Missing Race}, \texttt{+0.1250} for \texttt{[10--20)}). Third, health systems can deploy either post-hoc capacity-budgeted EO thresholds ($14.92\%$ flagged) or the single-threshold Smooth-EO variant ($\lambda_{\text{EO}}=0.25$--$0.50$) at $139.23$\,ms CPU latency per $1{,}000$ patients without GPU infrastructure (summarized in Table~\ref{tab:deploy_matrix}).
+
+Although post-hoc \texttt{Budgeted EO} serves as our primary empirical result, group-specific decision thresholds may be restricted by anti-discrimination law, clinical governance, or EHR vendor policy in some jurisdictions \cite{chen2021ethical,hardt2016equality,bird2020fairlearn}, meaning group-differentiated cutoffs are not universally deployable. When uniform scoring cutoffs are mandated, single-cutoff \textbf{Smooth-EO} provides a policy-compatible fallback that embeds the Equalized Opportunity penalty during router/calibration training and applies one shared threshold at inference.
+
+\begin{table}[tp]
+\centering
+\caption{Deployment Decision Matrix Comparing Global, Budgeted EO, and Single-Cutoff Smooth-EO Triage}
+\label{tab:deploy_matrix}
+\footnotesize\setlength{\tabcolsep}{4.5pt}
+\fitto{\begin{tabular}{@{}lllllc@{}}
+\toprule
+Triage Strategy & Fairness Gain & Budget Adherence & Legal / Policy Acceptability & Implementation Complexity & AUROC \\
+\midrule
+Global Threshold (No Fairness) & None (Age Gap 0.448; Miss-Race 0.128) & Exact (15.00\%) & High (single uniform cutoff) & Low (one quantile cutoff) & 0.6873 \\
+Post-Hoc Budgeted EO (Group Cutoffs) & Large (Age Gap 0.256; Miss-Race 0.319) & Strict (14.92\% via bisection) & Jurisdiction-dependent (may be restricted) & Moderate (stratum cutoff table) & 0.6873 \\
+Single-Cutoff Smooth-EO ($\lambda_{\text{EO}}=0.25$--$3.0$) & Comparable (Age Gap 0.244--0.295; Miss-Race 0.255--0.335) & Approximate ($\approx$15\% global cutoff) & High (uniform cutoff at inference) & Low at inference (single threshold) & 0.6835--0.6865 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Remaining Study Limitations}
+Even after resolving single-threshold deployment constraints, multi-table \texttt{MIMIC-IV} schema mismatch, and longitudinal visit stability, two external data boundaries remain. First, UCI 296 captures 1999--2008 US inpatient coding without continuous vital-sign or laboratory time series; we mitigated this historical scope by evaluating readmission and next-stay endpoints across modern 2008--2019 \texttt{MIMIC-IV} (\texttt{readmit\_30d}) and 2014--2015 \texttt{eICU-CRD} (\texttt{has\_next\_stay} proxy) stays, alongside cross-task generalizability checks on 2015 \texttt{CDC BRFSS} (\texttt{Diabetes\_binary}) and \texttt{UCI Heart} (\texttt{num > 0}). Second, our PhysioNet external evaluations relied on open Demo releases ($N=260$ and $N=2{,}280$); full credentialed multi-center validation across tens of thousands of contemporary EHR stays and prospective bedside workflow trials remain priorities for future work. Third, expert hyperparameters were fixed a priori and not exhaustively tuned; because running full nested cross-validation across outer folds was computationally prohibitive, we report the unpruned 16-d TF-IDF+SVD sensitivity check (Section~\ref{sec:hyperparam_leakage}, Table~\ref{tab:ablations}) and 3-seed stability instead. Fourth, treating \texttt{Missing Race} ($N=2{,}234$) as a triage stratum targets administrative under-documentation rather than a biological or self-identified demographic group, which introduces ambiguity when compared with standard protected-attribute audits; our secondary sensitivity analysis excluding Missing-Race stays confirms that all discrimination and equity conclusions hold across known-race patients.
+
+\subsection{Conclusion}
+Under strict patient-disjoint evaluation and full TRIPOD+AI reporting, \textbf{ClinFair-MoE+} demonstrates that heterogeneous clinical hierarchies, pairwise categorical tree--neural expert fusion, $L_2$-shrunk subgroup calibration, and budgeted Equalized Opportunity triage modestly but consistently improve overall discrimination over gradient-boosted baselines while substantially improving demographic equity without sacrificing precision or real-time CPU efficiency.
+
+% Flush ALL remaining figures and tables strictly BEFORE Back-Matter and References
+\clearpage
+
+\section*{TRIPOD+AI Reporting Compliance and Patient Involvement}
+This manuscript adheres to all 27 items of the TRIPOD+AI statement for prediction models using machine learning \cite{collins2024tripodai}; a complete item-by-item checklist mapping each item to sections, tables, figures, and notebooks accompanies the submission. Because this work is a retrospective secondary analysis of de-identified public datasets, it was not prospectively registered (TRIPOD+AI Item~18d), and patients or members of the public were not directly involved in study design or outcome interpretation (TRIPOD+AI Item~19).
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Sheikh Noor Abdullah:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Declaration of Competing Interest}
+The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Ethics Approval and Informed Consent}
+This study uses exclusively fully de-identified, publicly accessible secondary datasets (UCI Machine Learning Repository IDs 296, 45, and 891; PhysioNet open Demo releases \texttt{eICU-CRD v2.0.1}, \texttt{MIMIC-IV v2.2}, and \texttt{MIMIC-III v1.4}). In accordance with institutional policies governing de-identified public secondary data, formal institutional review board approval and individual informed consent were waived.
+
+\section*{Data and Code Availability}
+All datasets analyzed in this study are publicly accessible from the UCI Machine Learning Repository (IDs 296, 45, 891) and PhysioNet Demo repositories (\texttt{MIMIC-IV v2.2}, \texttt{MIMIC-III v1.4}, \texttt{eICU-CRD v2.0.1}). Reproducible Jupyter notebooks (\texttt{01}--\texttt{17}), pinned package specifications (\texttt{requirements.txt}), and 300-DPI figure generation scripts are provided in the project repository.
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies in the Manuscript Preparation Process}
+During the preparation of this work, the author used generative AI-assisted coding and editorial tools in order to refine software modularization, check mathematical typesetting, and improve English readability. After using these tools, the author executed, audited, and verified all computational notebooks, statistical results, and manuscript content and takes full responsibility for the published article.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+
+\clearpage
+\section*{Supplementary Material}
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+
+\begin{table}[hp]
+\centering
+\caption{PROBAST Risk-of-Bias and Applicability Assessment \cite{wolff2019probast}}
+\label{tab:probast}
+\footnotesize\setlength{\tabcolsep}{4.5pt}
+\fitto{\begin{tabular}{@{}lllp{7.2cm}@{}}
+\toprule
+PROBAST Domain & Primary (UCI 296) & External / Cross-Task & Justification \\
+\midrule
+1. Participants & \textbf{Low Risk} & Unclear Applicability & Consecutive non-expired stays across 130 US hospitals ($N=99{,}343$, excluding expired/hospice IDs); applicability unclear for modern EHRs due to 1999--2008 coding and small Demo cohorts (\texttt{MIMIC-IV} $N=260$, \texttt{eICU-CRD} $N=2{,}280$). \\
+2. Predictors & \textbf{Low Risk} & \textbf{Low Risk} & Predictors (demographics, ICD-9 hierarchy, medication escalation, utilization, missingness flags) are defined at/before discharge; TE/frequency maps fitted strictly in-fold. \\
+3. Outcome & \textbf{Low Risk} & Unclear / Indirect & UCI 296 (\texttt{<30}) and \texttt{MIMIC-IV} (\texttt{readmit\_30d}) use 30-day endpoints; \texttt{eICU-CRD} uses a \texttt{has\_next\_stay} proxy; \texttt{CDC BRFSS} and \texttt{UCI Heart} are cross-task outcomes. \\
+4. Analysis & \textbf{Low Risk} & \textbf{Low Risk} & $\text{EPV}=110.9$ ($5.38\times$ Riley minimum), strict patient-disjoint \texttt{StratifiedGroupKFold}, no SMOTE leakage, full calibration slopes, Holm-DeLong, 1,000-patient CIs, and 3-seed stability. \\
+\midrule
+\textbf{Overall} & \textbf{Low Risk} & Unclear / Proxy Caveat & Primary internal evaluation is low risk across all 4 domains; external validation on large modern EHRs remains future work. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\end{document}

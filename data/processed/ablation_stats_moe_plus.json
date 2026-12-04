@@ -1,0 +1,149 @@
+[
+  {
+    "Variant": "Full ClinFair-MoE+",
+    "AUROC": 0.6873,
+    "AUROC_CI": [
+      0.6808,
+      0.6931
+    ],
+    "Delta_AUROC_vs_Full": 0.0,
+    "Delta_CI": [
+      0.0,
+      0.0
+    ],
+    "DeLong_Z": 0.0,
+    "DeLong_p": 1.0,
+    "PR_AUC": 0.2446,
+    "Brier": 0.095,
+    "ECE": 0.0015,
+    "MinAgeTPR": 0.244,
+    "AgeGap": 0.256,
+    "MissRaceTPR": 0.319
+  },
+  {
+    "Variant": "w/o Subgroup Calib. (+EO)",
+    "AUROC": 0.6873,
+    "AUROC_CI": [
+      0.6808,
+      0.6932
+    ],
+    "Delta_AUROC_vs_Full": -0.0,
+    "Delta_CI": [
+      -0.0003,
+      0.0003
+    ],
+    "DeLong_Z": 0.01,
+    "DeLong_p": 0.98902086033547,
+    "PR_AUC": 0.2446,
+    "Brier": 0.095,
+    "ECE": 0.0009,
+    "MinAgeTPR": 0.24,
+    "AgeGap": 0.264,
+    "MissRaceTPR": 0.309
+  },
+  {
+    "Variant": "w/o Dynamic Gating (+EO)",
+    "AUROC": 0.6871,
+    "AUROC_CI": [
+      0.6807,
+      0.6931
+    ],
+    "Delta_AUROC_vs_Full": -0.0001,
+    "Delta_CI": [
+      -0.0001,
+      0.0004
+    ],
+    "DeLong_Z": 0.96,
+    "DeLong_p": 0.33885746247755344,
+    "PR_AUC": 0.2445,
+    "Brier": 0.095,
+    "ECE": 0.0006,
+    "MinAgeTPR": 0.244,
+    "AgeGap": 0.256,
+    "MissRaceTPR": 0.309
+  },
+  {
+    "Variant": "w/o Clinical-MLP (+EO) [3-Expert]",
+    "AUROC": 0.6871,
+    "AUROC_CI": [
+      0.6805,
+      0.6931
+    ],
+    "Delta_AUROC_vs_Full": -0.0002,
+    "Delta_CI": [
+      -0.0001,
+      0.0004
+    ],
+    "DeLong_Z": 1.1,
+    "DeLong_p": 0.27221585165456474,
+    "PR_AUC": 0.2445,
+    "Brier": 0.095,
+    "ECE": 0.0003,
+    "MinAgeTPR": 0.247,
+    "AgeGap": 0.257,
+    "MissRaceTPR": 0.33
+  },
+  {
+    "Variant": "w/o Pairwise-XGB (+EO)",
+    "AUROC": 0.6869,
+    "AUROC_CI": [
+      0.6804,
+      0.6928
+    ],
+    "Delta_AUROC_vs_Full": -0.0003,
+    "Delta_CI": [
+      -0.0,
+      0.0007
+    ],
+    "DeLong_Z": 1.91,
+    "DeLong_p": 0.056030457664602795,
+    "PR_AUC": 0.2445,
+    "Brier": 0.095,
+    "ECE": 0.0007,
+    "MinAgeTPR": 0.247,
+    "AgeGap": 0.257,
+    "MissRaceTPR": 0.298
+  },
+  {
+    "Variant": "w/o HighCard Eq-CatBoost (+EO)",
+    "AUROC": 0.6866,
+    "AUROC_CI": [
+      0.6804,
+      0.6924
+    ],
+    "Delta_AUROC_vs_Full": -0.0007,
+    "Delta_CI": [
+      -0.0,
+      0.0014
+    ],
+    "DeLong_Z": 1.81,
+    "DeLong_p": 0.07091719566430608,
+    "PR_AUC": 0.2422,
+    "Brier": 0.0951,
+    "ECE": 0.0005,
+    "MinAgeTPR": 0.24,
+    "AgeGap": 0.268,
+    "MissRaceTPR": 0.303
+  },
+  {
+    "Variant": "Naive 4-Expert Avg (+EO)",
+    "AUROC": 0.6861,
+    "AUROC_CI": [
+      0.6797,
+      0.6919
+    ],
+    "Delta_AUROC_vs_Full": -0.0011,
+    "Delta_CI": [
+      0.0003,
+      0.0018
+    ],
+    "DeLong_Z": 2.87,
+    "DeLong_p": 0.0041353174419280206,
+    "PR_AUC": 0.2433,
+    "Brier": 0.0951,
+    "ECE": 0.0021,
+    "MinAgeTPR": 0.244,
+    "AgeGap": 0.261,
+    "MissRaceTPR": 0.287
+  }
+]

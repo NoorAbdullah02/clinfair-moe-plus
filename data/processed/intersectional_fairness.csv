@@ -1,0 +1,115 @@
+Dimension,Subgroup,N,Events,Method,Flag%,TPR,FPR,PPV,ECE
+Gender,Female,53454,6128,Global-LGBM,15.35,0.3396,0.1294,0.2537,0.0021
+Gender,Female,53454,6128,ClinFair-MoE+,15.43,0.3371,0.1306,0.2505,0.002
+Gender,Male,45886,5186,Global-LGBM,14.59,0.3245,0.1232,0.2513,0.0039
+Gender,Male,45886,5186,ClinFair-MoE+,14.33,0.3234,0.1203,0.2551,0.0015
+Gender,Unknown/Invalid,3,0,Global-LGBM,33.33,insufficient events,insufficient events,insufficient events,insufficient events
+Gender,Unknown/Invalid,3,0,ClinFair-MoE+,33.33,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[10-20) x Caucasian,438,26,Global-LGBM,5.25,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[10-20) x Caucasian,438,26,ClinFair-MoE+,10.73,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[10-20) x AfricanAmerican,209,13,Global-LGBM,4.78,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[10-20) x AfricanAmerican,209,13,ClinFair-MoE+,12.92,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[10-20) x Hispanic,23,0,Global-LGBM,0.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[10-20) x Hispanic,23,0,ClinFair-MoE+,0.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[10-20) x Asian,2,0,Global-LGBM,0.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[10-20) x Asian,2,0,ClinFair-MoE+,0.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[10-20) x Other,10,1,Global-LGBM,0.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[10-20) x Other,10,1,ClinFair-MoE+,10.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[10-20) x Missing,8,0,Global-LGBM,0.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[10-20) x Missing,8,0,ClinFair-MoE+,0.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[20-30) x Caucasian,971,162,Global-LGBM,27.39,0.6975,0.1891,0.4248,0.0317
+Age x Race,[20-30) x Caucasian,971,162,ClinFair-MoE+,20.8,0.5741,0.1347,0.4604,0.0291
+Age x Race,[20-30) x AfricanAmerican,537,68,Global-LGBM,22.16,0.5,0.1812,0.2857,0.0184
+Age x Race,[20-30) x AfricanAmerican,537,68,ClinFair-MoE+,15.08,0.3529,0.1215,0.2963,0.0179
+Age x Race,[20-30) x Hispanic,63,1,Global-LGBM,6.35,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[20-30) x Hispanic,63,1,ClinFair-MoE+,1.59,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[20-30) x Asian,6,0,Global-LGBM,0.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[20-30) x Asian,6,0,ClinFair-MoE+,0.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[20-30) x Other,26,1,Global-LGBM,15.38,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[20-30) x Other,26,1,ClinFair-MoE+,7.69,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[20-30) x Missing,46,4,Global-LGBM,8.7,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[20-30) x Missing,46,4,ClinFair-MoE+,8.7,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[30-40) x Caucasian,2195,257,Global-LGBM,19.59,0.4436,0.1631,0.2651,0.007
+Age x Race,[30-40) x Caucasian,2195,257,ClinFair-MoE+,11.71,0.3268,0.0893,0.3268,0.0089
+Age x Race,[30-40) x AfricanAmerican,1221,142,Global-LGBM,18.67,0.4296,0.1548,0.2675,0.0131
+Age x Race,[30-40) x AfricanAmerican,1221,142,ClinFair-MoE+,12.2,0.3521,0.0918,0.3356,0.0152
+Age x Race,[30-40) x Hispanic,173,12,Global-LGBM,7.51,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[30-40) x Hispanic,173,12,ClinFair-MoE+,3.47,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[30-40) x Asian,15,0,Global-LGBM,6.67,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[30-40) x Asian,15,0,ClinFair-MoE+,0.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[30-40) x Other,84,11,Global-LGBM,14.29,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[30-40) x Other,84,11,ClinFair-MoE+,9.52,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[30-40) x Missing,76,2,Global-LGBM,1.32,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[30-40) x Missing,76,2,ClinFair-MoE+,3.95,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[40-50) x Caucasian,6096,619,Global-LGBM,14.3,0.3861,0.1156,0.2741,0.0043
+Age x Race,[40-50) x Caucasian,6096,619,ClinFair-MoE+,12.76,0.3522,0.1022,0.2802,0.0058
+Age x Race,[40-50) x AfricanAmerican,2749,332,Global-LGBM,17.72,0.4458,0.1403,0.3039,0.0083
+Age x Race,[40-50) x AfricanAmerican,2749,332,ClinFair-MoE+,16.04,0.3946,0.1283,0.2971,0.0095
+Age x Race,[40-50) x Hispanic,337,41,Global-LGBM,18.4,0.4878,0.1419,0.3226,0.0211
+Age x Race,[40-50) x Hispanic,337,41,ClinFair-MoE+,14.84,0.3902,0.1149,0.32,0.0317
+Age x Race,[40-50) x Asian,52,3,Global-LGBM,5.77,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[40-50) x Asian,52,3,ClinFair-MoE+,5.77,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[40-50) x Other,155,11,Global-LGBM,7.1,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[40-50) x Other,155,11,ClinFair-MoE+,5.16,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[40-50) x Missing,218,18,Global-LGBM,4.13,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[40-50) x Missing,218,18,ClinFair-MoE+,8.26,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[50-60) x Caucasian,11719,1171,Global-LGBM,11.68,0.3177,0.0945,0.2717,0.0045
+Age x Race,[50-60) x Caucasian,11719,1171,ClinFair-MoE+,10.62,0.3083,0.0838,0.29,0.0042
+Age x Race,[50-60) x AfricanAmerican,4155,413,Global-LGBM,13.57,0.3196,0.1154,0.234,0.0091
+Age x Race,[50-60) x AfricanAmerican,4155,413,ClinFair-MoE+,13.41,0.3341,0.112,0.2478,0.0127
+Age x Race,[50-60) x Hispanic,401,28,Global-LGBM,9.23,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[50-60) x Hispanic,401,28,ClinFair-MoE+,8.48,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[50-60) x Asian,119,9,Global-LGBM,18.49,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[50-60) x Asian,119,9,ClinFair-MoE+,15.97,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[50-60) x Other,307,24,Global-LGBM,10.42,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[50-60) x Other,307,24,ClinFair-MoE+,9.77,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[50-60) x Missing,359,22,Global-LGBM,2.79,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[50-60) x Missing,359,22,ClinFair-MoE+,9.47,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[60-70) x Caucasian,16395,1858,Global-LGBM,14.68,0.3294,0.1234,0.2544,0.0041
+Age x Race,[60-70) x Caucasian,16395,1858,ClinFair-MoE+,14.22,0.3256,0.1187,0.2595,0.0034
+Age x Race,[60-70) x AfricanAmerican,4129,483,Global-LGBM,15.91,0.3023,0.1402,0.2222,0.0078
+Age x Race,[60-70) x AfricanAmerican,4129,483,ClinFair-MoE+,15.74,0.2981,0.1388,0.2215,0.0063
+Age x Race,[60-70) x Hispanic,485,56,Global-LGBM,19.38,0.5179,0.1515,0.3085,0.0168
+Age x Race,[60-70) x Hispanic,485,56,ClinFair-MoE+,17.32,0.4286,0.1399,0.2857,0.0149
+Age x Race,[60-70) x Asian,157,17,Global-LGBM,11.46,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[60-70) x Asian,157,17,ClinFair-MoE+,13.38,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[60-70) x Other,406,46,Global-LGBM,11.58,0.3043,0.0917,0.2979,0.0161
+Age x Race,[60-70) x Other,406,46,ClinFair-MoE+,12.07,0.3261,0.0944,0.3061,0.0123
+Age x Race,[60-70) x Missing,487,33,Global-LGBM,5.75,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[60-70) x Missing,487,33,ClinFair-MoE+,12.32,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[70-80) x Caucasian,20174,2441,Global-LGBM,16.46,0.3388,0.1406,0.249,0.0029
+Age x Race,[70-80) x Caucasian,20174,2441,ClinFair-MoE+,16.3,0.3429,0.1382,0.2546,0.0025
+Age x Race,[70-80) x AfricanAmerican,3701,453,Global-LGBM,17.97,0.3068,0.1619,0.209,0.0103
+Age x Race,[70-80) x AfricanAmerican,3701,453,ClinFair-MoE+,17.59,0.3068,0.1576,0.2135,0.0061
+Age x Race,[70-80) x Hispanic,377,47,Global-LGBM,14.59,0.3191,0.1212,0.2727,0.014
+Age x Race,[70-80) x Hispanic,377,47,ClinFair-MoE+,14.85,0.2979,0.1273,0.25,0.0112
+Age x Race,[70-80) x Asian,177,27,Global-LGBM,10.73,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[70-80) x Asian,177,27,ClinFair-MoE+,10.73,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[70-80) x Other,315,35,Global-LGBM,10.79,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[70-80) x Other,315,35,ClinFair-MoE+,10.16,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[70-80) x Missing,587,51,Global-LGBM,6.64,0.098,0.0634,0.1282,0.0147
+Age x Race,[70-80) x Missing,587,51,ClinFair-MoE+,19.42,0.2353,0.1903,0.1053,0.0179
+Age x Race,[80-90) x Caucasian,13950,1757,Global-LGBM,16.27,0.3022,0.1426,0.2339,0.0044
+Age x Race,[80-90) x Caucasian,13950,1757,ClinFair-MoE+,18.52,0.3267,0.1648,0.2222,0.0018
+Age x Race,[80-90) x AfricanAmerican,1730,211,Global-LGBM,16.24,0.2227,0.154,0.1673,0.0316
+Age x Race,[80-90) x AfricanAmerican,1730,211,ClinFair-MoE+,19.25,0.2701,0.1817,0.1712,0.025
+Age x Race,[80-90) x Hispanic,137,23,Global-LGBM,13.87,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[80-90) x Hispanic,137,23,ClinFair-MoE+,13.87,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[80-90) x Asian,88,9,Global-LGBM,13.64,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[80-90) x Asian,88,9,ClinFair-MoE+,14.77,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[80-90) x Other,144,15,Global-LGBM,15.28,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[80-90) x Other,144,15,ClinFair-MoE+,15.28,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[80-90) x Missing,385,50,Global-LGBM,9.61,0.12,0.0925,0.1622,0.0283
+Age x Race,[80-90) x Missing,385,50,ClinFair-MoE+,27.79,0.44,0.2537,0.2056,0.0226
+Age x Race,[90-100) x Caucasian,2147,262,Global-LGBM,11.55,0.2137,0.1019,0.2258,0.0213
+Age x Race,[90-100) x Caucasian,2147,262,ClinFair-MoE+,15.18,0.2481,0.1385,0.1994,0.0218
+Age x Race,[90-100) x AfricanAmerican,325,34,Global-LGBM,9.23,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[90-100) x AfricanAmerican,325,34,ClinFair-MoE+,12.31,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[90-100) x Hispanic,19,4,Global-LGBM,26.32,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[90-100) x Hispanic,19,4,ClinFair-MoE+,31.58,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[90-100) x Asian,10,0,Global-LGBM,10.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[90-100) x Asian,10,0,ClinFair-MoE+,10.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[90-100) x Other,21,0,Global-LGBM,0.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[90-100) x Other,21,0,ClinFair-MoE+,0.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[90-100) x Missing,67,8,Global-LGBM,0.0,insufficient events,insufficient events,insufficient events,insufficient events
+Age x Race,[90-100) x Missing,67,8,ClinFair-MoE+,17.91,insufficient events,insufficient events,insufficient events,insufficient events

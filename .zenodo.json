@@ -1,0 +1,21 @@
+{
+  "title": "Development and Multi-Cohort Evaluation of ClinFair-MoE+: Patient-Disjoint, Leakage-Audited, Subgroup-Calibrated Mixture-of-Experts for Equitable 30-Day Diabetic Readmission Triage",
+  "upload_type": "software",
+  "license": "MIT",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Abdullah, Sheikh Noor",
+      "affiliation": "Bangladesh Army University of Engineering & Technology (BAUET)"
+    }
+  ],
+  "keywords": [
+    "diabetic readmission",
+    "algorithmic fairness",
+    "mixture of experts",
+    "probability calibration",
+    "data leakage",
+    "TRIPOD+AI"
+  ],
+  "description": "ClinFair-MoE+ is a patient-disjoint, leakage-audited, subgroup-calibrated Mixture-of-Experts framework for equitable 30-day diabetic hospital readmission triage under a 15% nurse-navigation capacity budget. Evaluated under 5-fold StratifiedGroupKFold on Diabetes 130-US Hospitals (UCI 296; N = 99,343 non-expired encounters, 69,990 patients, 11,314 events [11.39%], EPV = 110.9), ClinFair-MoE+ fuses four heterogeneous experts (Global-LGBM, Pairwise Categorical-XGBoost, HighCard Equity-CatBoost, and Clinical-MLP) through an 8-dimensional clinical context router with L2-shrunk additive subgroup calibration and capacity-budgeted Equalized Opportunity (EO) triage, alongside a single-cutoff Smooth-EO deployment variant. It achieves 0.6873 AUROC (95% patient-clustered CI 0.6808-0.6931; Holm-adjusted DeLong p <= 0.00037 vs. Global-LGBM/base MoE/XGBoost/CatBoost/MLP), 0.2446 PR-AUC, 0.0950 Brier, 0.0015 ECE, CITL -0.0007, and calibration slope 1.0336, while cutting Age TPR Gap by 46.2% (0.477 -> 0.256), lifting Missing-Race TPR by +160.9% (0.122 -> 0.319), preserving PPV (0.2525), and delivering 139.2 ms CPU latency per 1,000 patients."
+}

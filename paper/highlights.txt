@@ -1,0 +1,6 @@
+ClinFair-MoE+ Highlights (each <= 85 characters including spaces):
+- Pre-split SMOTE and patient overlap inflate UCI 296 AUROC from 0.6060 to 0.9589.
+- ClinFair-MoE+ reaches 0.6873 AUROC (Holm p=0.00037 vs LGBM), 0.2446 PR-AUC.
+- Budgeted and Smooth-EO triage cuts age gap 46.2% and lifts missing-race TPR 160.9%.
+- Unity calibration (CITL -0.0007, slope 1.034) holds across 15 demographic strata.
+- Evaluated across 4 OOD shifts, eICU-CRD, MIMIC-IV, and cross-task public cohorts.

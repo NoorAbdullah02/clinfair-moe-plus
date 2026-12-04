@@ -1,0 +1,27 @@
+To the Editor-in-Chief  
+*Computers in Biology and Medicine* (Elsevier)  
+
+**Subject:** Manuscript Submission — *"Development and Multi-Cohort Evaluation of ClinFair-MoE+: Patient-Disjoint, Leakage-Audited, Subgroup-Calibrated Mixture-of-Experts for Equitable 30-Day Diabetic Readmission Triage"* (Subscription / Non-Open-Access Route, \$0 APC)
+
+Dear Editor-in-Chief,
+
+We respectfully submit our original research manuscript entitled **"Development and Multi-Cohort Evaluation of ClinFair-MoE+: Patient-Disjoint, Leakage-Audited, Subgroup-Calibrated Mixture-of-Experts for Equitable 30-Day Diabetic Readmission Triage"** for consideration as a Full-Length Original Research Article in *Computers in Biology and Medicine* (selecting the **Subscription publishing model with zero Article Processing Charge**).
+
+### Scientific Significance & Fit with *Computers in Biology and Medicine*
+Predicting unplanned 30-day hospital readmission among patients with diabetes remains a foundational clinical informatics challenge where published machine learning claims suffer from two unresolved translational failures:
+1. **Widespread Methodological Leakage:** Pre-split synthetic oversampling (SMOTE) and row-level cross-validation across repeat patient admissions systematically inflate reported benchmark AUROCs on *Diabetes 130-US Hospitals* (UCI ID 296) above 0.90. Under strict patient-grouped cross-validation (`StratifiedGroupKFold`) paired with strictly in-fold resampling, we demonstrate that honest generalization drops sharply (`0.9589 -> 0.6060`).
+2. **Severe Demographic & Documentation Disparities under Realistic Budgets:** At clinically realistic 15% hospital post-discharge nurse-navigation capacities, standard gradient-boosted models produce extreme recall disparities (`Age TPR Gap = 0.477`, pediatric/adolescent recall `0.150`, and `Missing-Race TPR = 0.122`).
+
+### Key Contributions of This Manuscript
+- **Patient-Disjoint, Leakage-Audited Mixture-of-Experts (`ClinFair-MoE+`):** Pairs compact clinical ICD-9 hierarchies (`P_base = 84`) with 2-way pairwise clinical interactions (`P_pair = 98` plus `4` native high-cardinality ICD-9/pair columns; effective `P = 102`, `EPV = 110.9`, exceeding Riley et al. minimum sample size criteria by `5.38x`) across four diverse experts (Global-LGBM, Pairwise Categorical-XGBoost, HighCard Equity-CatBoost, and Clinical-MLP) with fixed a priori hyperparameters, in-fold target/frequency encodings, and inner 3-fold `StratifiedGroupKFold` OOF logits fused via a patient-context softmax router and $L_2$-shrunk additive subgroup calibration.
+- **Consistent Utility, Unity Calibration, & Equity Without Cohort PPV Erosion:** Across `N = 99,343` valid UCI 296 encounters (`69,990` unique patients), `ClinFair-MoE+` achieves `0.6873` AUROC (5-fold `0.6873 +/- 0.0050`; 95% patient-clustered bootstrap CI `0.6808–0.6931`; paired gain `+0.0022`, 95% CI `0.0011–0.0033`, Holm-adjusted DeLong `p = 0.000370` vs. Global-LGBM, `p = 0.000352` vs. base `ClinFair-MoE` `0.6852`, `p <= 0.000176` vs. XGBoost/CatBoost/MLP; outperforming Modified LACE `0.5626`, PyTorch TabularResNet `0.6637`, and TabTransformer `0.6764`), `0.2446` PR-AUC, `0.0950` Brier score, `0.0015` Global ECE, Logistic Calibration-in-the-Large `-0.0007 (95% CI: -0.0209, +0.0194)`, and Calibration Slope `1.0336 (1.0041, 1.0632)`. Simultaneously, Capacity-Budgeted Equalized Opportunity triage cuts `Age TPR Gap` by `46.2%` (`0.477 -> 0.256`), lifts minimum age TPR (`0.150 -> 0.244`) and `Missing-Race TPR` by `+160.9%` (`0.122 -> 0.319`), preserves cohort PPV (`0.2525 vs. 0.2526`) within a `14.92%` cap, and delivers the highest Clinical Decision Curve net benefit in our evaluation across `p_t in [0.05, 0.25]`.
+- **Resolving Deployment Boundaries (`Smooth-EO`, Rich Multi-Table `MIMIC-IV`, Longitudinal Repeat Visits):** We additionally verify single-global-cutoff fairness via differentiable in-processing (`lambda_EO`), multi-table `MIMIC-IV` 30-day readmission recovery (`0.5433 -> 0.6928` with domain-adapted CatBoost; `0.6613` with 3-expert MoE), longitudinal 1st/2nd/3rd+ visit stability, 4 UCI OOD shifts, `eICU-CRD` next-stay proxy (`0.7209` diabetes AUROC), and cross-task generalizability on `UCI Heart Disease` (`num > 0`) and `CDC BRFSS` (`Diabetes_binary`, `N = 253,680`, `0.8305` AUROC).
+- **Full TRIPOD+AI (BMJ 2024), PROBAST, & Elsevier Submission Compliance:** Supplied with a dedicated `27`-item TRIPOD+AI compliance checklist (`paper/supplementary/tripod_ai_checklist.md`), a 4-domain PROBAST risk-of-bias assessment (`paper/supplementary/probast.md`, Supplementary Table S1), standalone Elsevier Highlights (`<= 85` characters each), a separate high-resolution Graphical Abstract (`figures/graphical_abstract.png`, `4000 x 1600 px`, `figures/graphical_abstract.pdf`, not numbered inside the main text), double-spaced review copy, all mandatory declarations (`CRediT`, Competing Interests, Funding, Ethics, Generative AI disclosure), and 17 reproducible Jupyter notebooks (`requirements.txt` pinned).
+
+This manuscript represents original, unpublished work that is not under consideration elsewhere. The author has reviewed and approved the final version and consents to its submission under the Subscription publishing route.
+
+Sincerely,  
+
+**Sheikh Noor Abdullah**, Corresponding Author  
+Bangladesh Army University of Engineering & Technology (BAUET), Qadirabad, Natore, Bangladesh  
+Email: `sheikhnoorabdullah02@gmail.com`

@@ -1,0 +1,28 @@
+# Raw & external datasets (download via docs/DATA.md)
+data/raw/
+data/external/
+
+# Model training / runtime caches
+catboost_info/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# LaTeX build artifacts (keep .tex, .bib, and compiled .pdf if desired)
+paper/*.aux
+paper/*.bbl
+paper/*.bibout
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.pass3
+paper/*.spl
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

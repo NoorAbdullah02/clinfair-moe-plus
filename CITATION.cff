@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark audit, please cite it as below."
+title: "ClinFair-MoE+: Leakage-Free, Subgroup-Calibrated Mixture-of-Experts for Equitable 30-Day Diabetic Readmission Triage"
+version: 1.0.0
+date-released: 2026-12-04
+license: MIT
+repository-code: "https://github.com/<USERNAME>/<REPO>"
+doi: "[Zenodo DOI]"
+authors:
+  - family-names: Abdullah
+    given-names: Sheikh Noor
+    email: sheikhnoorabdullah02@gmail.com
+    affiliation: "Bangladesh Army University of Engineering & Technology (BAUET), Qadirabad, Natore, Bangladesh"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+keywords:
+  - diabetic readmission
+  - algorithmic fairness
+  - mixture of experts
+  - probability calibration
+  - data leakage
+  - TRIPOD+AI

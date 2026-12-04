@@ -1,0 +1,26 @@
+{
+  "N_total": 99343,
+  "N_missing_race_excluded": 2234,
+  "N_known_race": 97109,
+  "Events_known_race": 11126,
+  "models": {
+    "Global-LGBM": {
+      "AUROC": 0.6853,
+      "PR_AUC": 0.2416,
+      "Brier": 0.0957,
+      "Flag%": 15.21,
+      "MinAgeTPR": 0.15,
+      "AgeGap": 0.484,
+      "KnownRaceGap": 0.126
+    },
+    "ClinFair-MoE+": {
+      "AUROC": 0.6875,
+      "PR_AUC": 0.2461,
+      "Brier": 0.0954,
+      "Flag%": 14.9,
+      "MinAgeTPR": 0.247,
+      "AgeGap": 0.258,
+      "KnownRaceGap": 0.094
+    }
+  }
+}

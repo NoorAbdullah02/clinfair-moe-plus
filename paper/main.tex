@@ -3,6 +3,7 @@
 \documentclass[final,3p,times,twocolumn]{elsarticle}
 
 \usepackage{amsmath,amssymb}
+\usepackage{array}
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{threeparttable}
@@ -597,16 +598,19 @@ Although post-hoc \texttt{Budgeted EO} is our primary empirical result, group-sp
 \centering
 \caption{Deployment Decision Matrix Comparing Global, Budgeted EO, and Single-Cutoff Smooth-EO Triage}
 \label{tab:deploy_matrix}
-\footnotesize\setlength{\tabcolsep}{4.5pt}
-\fitto{\begin{tabular}{@{}lllllc@{}}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.6cm} c@{}}
 \toprule
 Triage Strategy & Fairness Gain & Budget Adherence & Legal / Policy Acceptability & Implementation Complexity & AUROC \\
 \midrule
 Global Threshold (No Fairness) & None (Age Gap 0.448; Miss-Race 0.128) & Exact (15.00\%) & High (single uniform cutoff) & Low (one quantile cutoff) & 0.6873 \\
+\addlinespace
 Post-Hoc Budgeted EO (Group Cutoffs) & Large (Age Gap 0.256; Miss-Race 0.319) & Strict (14.92\% via bisection) & Jurisdiction-dependent (may be restricted) & Moderate (stratum cutoff table) & 0.6873 \\
+\addlinespace
 Single-Cutoff Smooth-EO ($\lambda_{\text{EO}}=0.25$--$3.0$) & Comparable (Age Gap 0.244--0.295; Miss-Race 0.255--0.335) & Approximate ($\approx$15\% global cutoff) & High (uniform cutoff at inference) & Low at inference (single threshold) & 0.6835--0.6865 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table*}
 
 \subsection{Remaining Study Limitations}

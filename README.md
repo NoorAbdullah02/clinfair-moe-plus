@@ -29,7 +29,8 @@
 ├── docs/
 │   └── DATA.md               # Dataset sources, licenses, and notebook mapping
 ├── scripts/
-│   └── verify_outputs.py     # Integrity check for figures, JSON, and headline metrics
+│   ├── verify_outputs.py     # Integrity check for figures, JSON, and headline metrics
+│   └── check_manuscript.py   # Manuscript guardrail and consistency checks
 ├── notebooks/                # 17 numbered Jupyter notebooks (01 -> 17)
 ├── data/
 │   ├── raw/                  # UCI 296 raw files (ignored in git; see docs/DATA.md)
@@ -94,8 +95,11 @@ bash run_all.sh
 - **Verify outputs:**
 
 ```bash
-python3 scripts/verify_outputs.py
+python3 scripts/verify_outputs.py      # figures, audit JSON, headline metrics pinned to the verified ledger
+python3 scripts/check_manuscript.py    # LaTeX guardrails, bib/cite match, abstract/highlight limits, main vs review sync
 ```
+
+Run a subset of notebooks with `FROM=14 TO=16 bash run_all.sh`.
 
 ## Citation
 

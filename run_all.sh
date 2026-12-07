@@ -24,11 +24,30 @@ NOTEBOOKS=(
   "notebooks/17_seed_stability_moe_plus.ipynb"
 )
 
-for nb in "${NOTEBOOKS[@]}"; do
-  echo "[run_all.sh] Executing ${nb}..."
+# Optional range: FROM=14 TO=16 bash run_all.sh  (default: 1..17)
+FROM="${FROM:-1}"
+TO="${TO:-${#NOTEBOOKS[@]}}"
+
+# Preflight: fail early instead of after an hour of compute.
+command -v jupyter >/dev/null || { echo "[run_all.sh] jupyter not found; install requirements.txt first" >&2; exit 1; }
+python3 - <<'PY' || { echo "[run_all.sh] missing Python packages; run: pip install -r requirements.txt" >&2; exit 1; }
+import importlib
+for m in ("numpy", "pandas", "scipy", "sklearn", "lightgbm", "xgboost", "catboost", "torch", "shap", "fairlearn", "imblearn", "matplotlib"):
+    importlib.import_module(m)
+PY
+[ -f data/raw/diabetic_data.csv ] || { echo "[run_all.sh] data/raw/diabetic_data.csv missing; see docs/DATA.md" >&2; exit 1; }
+
+for i in "${!NOTEBOOKS[@]}"; do
+  n=$((i + 1))
+  if [ "$n" -lt "$FROM" ] || [ "$n" -gt "$TO" ]; then continue; fi
+  nb="${NOTEBOOKS[$i]}"
+  start=$SECONDS
+  echo "[run_all.sh] (${n}/${#NOTEBOOKS[@]}) Executing ${nb}..."
   jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 "${nb}"
+  echo "[run_all.sh] ${nb} finished in $((SECONDS - start))s"
 done
 
 echo "[run_all.sh] Verifying outputs..."
 python3 scripts/verify_outputs.py
+python3 scripts/check_manuscript.py
 echo "[run_all.sh] All 17 notebooks and output checks completed."

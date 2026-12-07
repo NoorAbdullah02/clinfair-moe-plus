@@ -69,6 +69,15 @@ def check_audit_json() -> dict:
             if not (v[1] <= v[0] <= v[2]):
                 raise ValueError(f"Point estimate outside CI bounds for {k}: {v}")
 
+    # Pin headline values to the verified ledger (CLAUDE.md Section 2).
+    pinned = {"AUROC": 0.6873, "PR_AUC": 0.2446, "Brier": 0.0950, "ECE": 0.0015,
+              "Flag%": 14.92, "MinAgeTPR": 0.244, "AgeGap": 0.256, "RaceGap": 0.094, "MissRaceTPR": 0.319}
+    tol = {"Flag%": 0.005, "MinAgeTPR": 0.0005, "AgeGap": 0.0005, "RaceGap": 0.0005, "MissRaceTPR": 0.0005}
+    for metric, want in pinned.items():
+        got = float(moe[metric])
+        if abs(got - want) > tol.get(metric, 5e-5):
+            raise ValueError(f"{metric}={got:.6f} deviates from verified {want}; re-run notebook 16 or update the ledger deliberately")
+
     return {"moe": moe, "fold_summary": data["fold_summary"], "n_delong": len(data["delongs_holm"])}
 
 

@@ -7,7 +7,7 @@ Reference: Collins GS, Moons KGM, Dhiman P, et al. *TRIPOD+AI statement: updated
 | Item | Domain | Requirement Summary | Reported Location in Manuscript & Code | Status |
 |---|---|---|---|---|
 | **1** | Title | Identify study as development and/or evaluation of a prediction model, naming target population & outcome | Title (`paper/main.tex`): *"Development and Multi-Cohort Evaluation of ClinFair-MoE+: Patient-Disjoint, Leakage-Audited, Subgroup-Calibrated Mixture-of-Experts for Equitable 30-Day Diabetic Readmission Triage"* | Complete |
-| **2** | Abstract | Follow 13-item TRIPOD+AI for Abstracts checklist (<=250 words for CIBM) | Abstract (`paper/main.tex`; 249 words, LaTeX-stripped; see Section B) | Complete |
+| **2** | Abstract | Follow 13-item TRIPOD+AI for Abstracts checklist (<=250 words for CIBM) | Abstract (`paper/main.tex`; 220 words, LaTeX-stripped; see Section B) | Complete |
 | **3a–c** | Background | Healthcare context, rationale, existing models, health inequalities, intended users | Section 1 (`Introduction`), Section 2 (`Literature Review`), Table 1 | Complete |
 | **4** | Objectives | State whether study develops, validates, or updates a prediction model | Section 1 (end of Intro) & Sections 3–4 | Complete |
 | **5a–b** | Data sources | Study design, sources, collection dates, representativeness, multi-site centers | Section 3 (`UCI 296`, 1999–2008, 130 US centers), Section 6.1 (`eICU-CRD`, `MIMIC-IV/III`, `UCI Heart`, `CDC BRFSS`), `docs/DATA.md` | Complete |
@@ -34,7 +34,7 @@ Reference: Collins GS, Moons KGM, Dhiman P, et al. *TRIPOD+AI statement: updated
 | **26** | Limitations | Single-threshold vs. group-threshold legal/policy constraint (`Smooth-EO` fallback), historical 1999–2008 scope & Demo sizes, non-exhaustive tuning, Missing-Race documentation ambiguity | Sections 6.4, 7.2, 7.3, PROBAST Table S1 | Complete |
 | **27a–c** | Usability in care | Handling missing race/payer documentation (`is_race_missing` + calibration), clinical decision curves (`p_t=0.05..0.25`), deployment decision matrix, lightweight CPU latency (`139.2 ms/1k`) | Sections 5.2, 5.4, 6.2, 7.2 (`Table 10`), Fig. 4, Fig. 6 | Complete |
 
-## B. Separate 13-Item TRIPOD+AI for Abstracts Verification (`249` words <= 250 limit)
+## B. Separate 13-Item TRIPOD+AI for Abstracts Verification (`220` words <= 250 limit)
 1. **Title/Study Type:** Identified as development and multi-cohort evaluation.
 2. **Background/Context:** Patient-identity leakage (>0.90) & subgroup disparities in EHR readmission.
 3. **Objectives:** Patient-disjoint, leakage-audited, calibrated, capacity-budgeted equitable readmission triage.

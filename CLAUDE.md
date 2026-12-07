@@ -7,13 +7,13 @@ This file records the complete, verified experimental results, architecture, fil
 ## 1. Author & Submission Metadata
 - **Corresponding Author:** Sheikh Noor Abdullah
 - **Email:** `sheikhnoorabdullah02@gmail.com`
-- **Affiliation:** Independent Biomedical Informatics Research, Dhaka, Bangladesh
+- **Affiliation:** Bangladesh Army University of Engineering & Technology (BAUET), Qadirabad, Natore, Bangladesh (per `paper/main.tex`, `paper/AUTHOR_INFO.md`, `CITATION.cff` — this ledger previously had a stale affiliation, corrected 2026-12-07)
 - **Target Journal:** *Computers in Biology and Medicine* (Elsevier) — also compatible with *Artificial Intelligence in Medicine*
 - **Publishing Model:** **Subscription (\$0 APC / Non-Open-Access)**
 - **Template Files:**
   - Two-column proof: `paper/main.tex` -> `paper/main.pdf` (`\documentclass[final,3p,times,twocolumn]{elsarticle}`)
   - Submission review copy: `paper/main_review.tex` -> `paper/main_review.pdf` (`\documentclass[review,12pt]{elsarticle}` + `times,mathptmx` + `geometry[margin=0.9in]` + `\sloppy`, single-column `table`/`figure`)
-  - Bibliography: `paper/refs.bib` (**51 verified BibTeX entries**, `elsarticle-num`, all 51/51 cited)
+  - Bibliography: `paper/refs.bib` (**52 verified BibTeX entries**, `elsarticle-num`, all 52/52 cited — added `chowdhury2026ceiling` 2026-12-07 as an independent external-validation citation for the identical patient-grouped cohort)
 
 ---
 
@@ -75,11 +75,12 @@ Machine-readable sources:
 2. **Never use stale metrics** (`56.53 ms`, `0.6852` as headline Ours, or `P=84` as sole total dimensionality).
 3. **Preserve LaTeX float isolation:** Keep `topnumber=1`, `bottomnumber=0`, `totalnumber=1`, `dbltopnumber=1`, `\AtBeginDocument{\setlength{\@fpsep}{\textheight}\setlength{\@dblfpsep}{\textheight}}`, `[tp]` float specifiers, and `\clearpage` before Back-Matter & `References`.
 4. **Keep `main.tex` and `main_review.tex` synced:** Whenever editing `paper/main.tex`, regenerate `paper/main_review.tex` (`review,12pt` + `times,mathptmx` + `geometry[margin=0.9in]` + `\sloppy` + single-column `table`/`figure`) and run 3-pass `pdflatex + bibtex`.
-5. **Keep all 50 BibTeX keys cited (`paper/refs.bib`)** and verify `Highlights <= 85 chars/bullet` (`paper/highlights.txt`) and `Abstract <= 250 words`.
+5. **Keep all 52 BibTeX keys cited (`paper/refs.bib`)** and verify `Highlights <= 85 chars/bullet` (`paper/highlights.txt`) and `Abstract <= 250 words`.
 
 ---
 
 ## 4. Repository Map
 - `notebooks/01`–`17`: Complete end-to-end experimental & figure pipeline (`14` = EPV/slopes/graphical abstract, `15` = `fig1–fig10`, `16` = `ClinFair-MoE+` upgrade + patient-clustered bootstrap/Holm/intersectional audit, `17` = 3-seed stability replication).
 - `figures/fig1`–`fig11` + `graphical_abstract` (`.pdf` and 300-DPI `.png`).
+- `scripts/`: `verify_outputs.py` (figures + pinned headline metrics), `check_manuscript.py` (run after every manuscript edit).
 - `paper/`: `main.tex`, `main.pdf`, `main_review.tex`, `main_review.pdf`, `refs.bib`, `cover_letter.md`, `highlights.txt`, `tripod_ai_checklist.md`, `AUTHOR_INFO.md`, `SUBMISSION_GUIDE.md`.

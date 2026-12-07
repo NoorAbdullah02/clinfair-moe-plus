@@ -50,11 +50,10 @@ def check_tex(name: str, raw: str) -> None:
             fail(f"{name}: missing relaxed float-placement setting {needle}")
     if r"\@fpsep" in tex or r"\@dblfpsep" in tex:
         fail(f"{name}: old one-float-per-page \\@fpsep/\\@dblfpsep hack should not be present")
-    # Exactly one \clearpage is required (before Back-Matter & References, per
-    # CLAUDE.md Section 3); a second one before "Supplementary Material" was
-    # removed 2026-12-07 because it forced a near-blank heading-only page.
-    if tex.count(r"\clearpage") < 1:
-        fail(f"{name}: expected \\clearpage before back-matter and references")
+    # No \clearpage is required any more (removed 2026-12-07 at the author's
+    # explicit request): forcing Back-Matter/Supplementary onto a fresh page
+    # left a near-blank column/page whenever the preceding section ended
+    # partway down. Back-matter now flows directly after the Conclusion.
     m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, re.S)
     if not m:
         fail(f"{name}: abstract not found")

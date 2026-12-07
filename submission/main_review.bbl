@@ -1,0 +1,207 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{strack2014impact}
+B.~Strack, J.~P. DeShazo, C.~Gennings, J.~L. Olmo, S.~Ventura, K.~J. Cios, J.~N. Clore, Impact of {HbA1c} measurement on hospital readmission rates: Analysis of 70,000 clinical database patient records, BioMed Research International 2014 (2014) 781670.
+\newblock \href {https://doi.org/10.1155/2014/781670} {\path{doi:10.1155/2014/781670}}.
+
+\bibitem{kapoor2023leakage}
+S.~Kapoor, A.~Narayanan, Leakage and the reproducibility crisis in machine-learning-based science, Patterns 4~(9) (2023) 100804.
+\newblock \href {https://doi.org/10.1016/j.patter.2023.100804} {\path{doi:10.1016/j.patter.2023.100804}}.
+
+\bibitem{chawla2002smote}
+N.~V. Chawla, K.~W. Bowyer, L.~O. Hall, W.~P. Kegelmeyer, {SMOTE}: Synthetic minority over-sampling technique, Journal of Artificial Intelligence Research 16 (2002) 321--357.
+\newblock \href {https://doi.org/10.1613/jair.953} {\path{doi:10.1613/jair.953}}.
+
+\bibitem{ke2017lightgbm}
+G.~Ke, Q.~Meng, T.~Finley, T.~Wang, W.~Chen, W.~Ma, Q.~Ye, T.-Y. Liu, {LightGBM}: A highly efficient gradient boosting decision tree, in: Advances in Neural Information Processing Systems, Vol.~30, 2017, pp. 3149--3157.
+
+\bibitem{chen2016xgboost}
+T.~Chen, C.~Guestrin, {XGBoost}: A scalable tree boosting system, in: Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 2016, pp. 785--794.
+
+\bibitem{prokhorenkova2018catboost}
+L.~Prokhorenkova, G.~Gusev, A.~Vorobev, A.~V. Dorogush, A.~Gulin, {CatBoost}: unbiased boosting with categorical features, in: Advances in Neural Information Processing Systems, Vol.~31, 2018, pp. 6638--6648.
+
+\bibitem{obermeyer2019dissecting}
+Z.~Obermeyer, B.~Powers, C.~Vogeli, S.~Mullainathan, Dissecting racial bias in an algorithm used to manage the health of populations, Science 366~(6464) (2019) 447--453.
+\newblock \href {https://doi.org/10.1126/science.aax2342} {\path{doi:10.1126/science.aax2342}}.
+
+\bibitem{chen2021ethical}
+I.~Y. Chen, E.~Pierson, S.~Rose, S.~Joshi, K.~Ferryman, M.~Ghassemi, Ethical machine learning in healthcare, Annual Review of Biomedical Data Science 4 (2021) 123--144.
+\newblock \href {https://doi.org/10.1146/annurev-biodatasci-092820-114757} {\path{doi:10.1146/annurev-biodatasci-092820-114757}}.
+
+\bibitem{seyyedkalantari2021underdiagnosis}
+L.~Seyyed-Kalantari, H.~Zhang, M.~B.~A. McDermott, I.~Y. Chen, M.~Ghassemi, Underdiagnosis bias of artificial intelligence algorithms applied to chest radiographs in under-served patient populations, Nature Medicine 27~(12) (2021) 2176--2182.
+\newblock \href {https://doi.org/10.1038/s41591-021-01595-0} {\path{doi:10.1038/s41591-021-01595-0}}.
+
+\bibitem{fernando2021missing}
+F.~Mart{\'i}nez-Plumed, C.~Ferri, D.~Nieves, J.~Hern{\'a}ndez-Orallo, Missing the missing values: The ugly duckling of fairness in machine learning, International Journal of Intelligent Systems 36~(7) (2021) 3217--3258.
+\newblock \href {https://doi.org/10.1002/int.22415} {\path{doi:10.1002/int.22415}}.
+
+\bibitem{hardt2016equality}
+M.~Hardt, E.~Price, N.~Srebro, Equality of opportunity in supervised learning, in: Advances in Neural Information Processing Systems, Vol.~29, 2016, pp. 3315--3323.
+
+\bibitem{bird2020fairlearn}
+S.~Bird, M.~Dud{\'\i}k, R.~Edgar, B.~Horn, R.~Lutz, V.~Milan, M.~Sameki, H.~Wallach, K.~Walker, Fairlearn: A toolkit for assessing and improving fairness in {AI}, Tech. Rep. MSR-TR-2020-32, Microsoft Research (2020).
+
+\bibitem{vanwalraven2010lace}
+C.~van Walraven, I.~A. Dhalla, C.~Bell, E.~Etchells, I.~G. Stiell, K.~Zarnke, P.~C. Austin, A.~J. Forster, Derivation and validation of an index to predict early death or unplanned readmission after discharge from hospital to the community, Canadian Medical Association Journal 182~(6) (2010) 551--557.
+\newblock \href {https://doi.org/10.1503/cmaj.091117} {\path{doi:10.1503/cmaj.091117}}.
+
+\bibitem{gorishniy2021revisiting}
+Y.~Gorishniy, I.~Rubachev, V.~Khrulkov, A.~Babenko, Revisiting deep learning models for tabular data, in: Advances in Neural Information Processing Systems, Vol.~34, 2021, pp. 18932--18943.
+
+\bibitem{huang2020tabtransformer}
+X.~Huang, A.~Khetan, M.~Cvitkovic, Z.~Karnin, {TabTransformer}: Tabular data modeling using contextual embeddings, arXiv preprint arXiv:2012.06678 (2020).
+
+\bibitem{kamiran2012data}
+F.~Kamiran, T.~Calders, Data preprocessing techniques for classification without discrimination, Knowledge and Information Systems 33~(1) (2012) 1--33.
+\newblock \href {https://doi.org/10.1007/s10115-011-0463-8} {\path{doi:10.1007/s10115-011-0463-8}}.
+
+\bibitem{delong1988comparing}
+E.~R. DeLong, D.~M. DeLong, D.~L. Clarke-Pearson, Comparing the areas under two or more correlated receiver operating characteristic curves: a nonparametric approach, Biometrics 44~(3) (1988) 837--845.
+
+\bibitem{sun2014fast}
+X.~Sun, W.~Xu, Fast implementation of {DeLong's} algorithm for comparing the areas under correlated receiver operating characteristic curves, IEEE Signal Processing Letters 21~(11) (2014) 1389--1393.
+\newblock \href {https://doi.org/10.1109/LSP.2014.2337313} {\path{doi:10.1109/LSP.2014.2337313}}.
+
+\bibitem{vickers2006decision}
+A.~J. Vickers, E.~B. Elkin, Decision curve analysis: A novel method for evaluating prediction models, Medical Decision Making 26~(6) (2006) 565--574.
+\newblock \href {https://doi.org/10.1177/0272989X06295361} {\path{doi:10.1177/0272989X06295361}}.
+
+\bibitem{lundberg2020trees}
+S.~M. Lundberg, G.~Erion, H.~Chen, A.~DeGrave, J.~M. Prutkin, B.~Nair, R.~Katz, J.~Himmelfarb, N.~Bansal, S.-I. Lee, From local explanations to global understanding with explainable {AI} for trees, Nature Machine Intelligence 2~(1) (2020) 56--67.
+\newblock \href {https://doi.org/10.1038/s42256-019-0138-9} {\path{doi:10.1038/s42256-019-0138-9}}.
+
+\bibitem{pollard2018eicu}
+T.~J. Pollard, A.~E.~W. Johnson, J.~D. Raffa, L.~A. Celi, R.~G. Mark, O.~Badawi, The {eICU} collaborative research database, a freely available multi-center database for critical care research, Scientific Data 5 (2018) 180178.
+\newblock \href {https://doi.org/10.1038/sdata.2018.178} {\path{doi:10.1038/sdata.2018.178}}.
+
+\bibitem{johnson2023mimiciv}
+A.~E.~W. Johnson, L.~Bulgarelli, L.~Shen, A.~Gayles, A.~Shammout, S.~Horng, T.~J. Pollard, S.~Hao, B.~Moody, B.~Gow, L.-w.~H. Lehman, L.~A. Celi, R.~G. Mark, {MIMIC-IV}, a freely accessible electronic health record dataset, Scientific Data 10 (2023) 1.
+\newblock \href {https://doi.org/10.1038/s41597-022-01899-x} {\path{doi:10.1038/s41597-022-01899-x}}.
+
+\bibitem{johnson2016mimiciii}
+A.~E.~W. Johnson, T.~J. Pollard, L.~Shen, L.-w.~H. Lehman, M.~Feng, M.~Ghassemi, B.~Moody, P.~Szolovits, L.~A. Celi, R.~G. Mark, {MIMIC-III}, a freely accessible critical care database, Scientific Data 3 (2016) 160035.
+\newblock \href {https://doi.org/10.1038/sdata.2016.35} {\path{doi:10.1038/sdata.2016.35}}.
+
+\bibitem{janosi1989heart}
+A.~Janosi, W.~Steinbrunn, M.~Pfisterer, R.~Detrano, Heart disease [dataset] (1989).
+\newblock \href {https://doi.org/10.24432/C52P4X} {\path{doi:10.24432/C52P4X}}.
+
+\bibitem{cdc2017diabetes}
+{CDC} diabetes health indicators [dataset] (2017).
+\newblock \href {https://doi.org/10.24432/C53919} {\path{doi:10.24432/C53919}}.
+
+\bibitem{bogale2024effect}
+T.~N. Bogale, L.~Derseh, L.~Abraham, H.~Willems, J.~Metzger, B.~Abere, M.~Tilaye, T.~Hailegeberel, T.~A. Bekele, Effect of electronic records on mortality among patients in hospital and primary healthcare settings: a systematic review and meta-analyses, Frontiers in Digital Health 6 (2024) 1377826.
+\newblock \href {https://doi.org/10.3389/fdgth.2024.1377826} {\path{doi:10.3389/fdgth.2024.1377826}}.
+
+\bibitem{pattar2025ehr}
+S.~Pattar, S.~Ackroyd, et~al., Electronic health record interventions to reduce risk of hospital readmissions, JAMA Network Open 8~(7) (2025) e2521785.
+\newblock \href {https://doi.org/10.1001/jamanetworkopen.2025.21785} {\path{doi:10.1001/jamanetworkopen.2025.21785}}.
+
+\bibitem{bopche2024inhospital}
+R.~Bopche, L.~T. Gustad, J.~E. Afset, B.~Ehrnstr{\"o}m, J.~K. Dam{\aa}s, {\O}.~Nytr{\o}, In-hospital mortality, readmission, and prolonged length of stay risk prediction leveraging historical electronic patient records, JAMIA Open 7~(3) (2024) ooae074.
+\newblock \href {https://doi.org/10.1093/jamiaopen/ooae074} {\path{doi:10.1093/jamiaopen/ooae074}}.
+
+\bibitem{calerodiaz2024interpretable}
+H.~Calero-Diaz, R.~A. Hamad, C.~Atallah, J.~Casement, D.~Canoy, N.~J. Reynolds, M.~R. Barnes, P.~Missier, Interpretable and robust hospital readmission predictions from electronic health records, in: 2023 IEEE International Conference on Big Data (BigData), 2024, pp. 3679--3687.
+\newblock \href {https://doi.org/10.1109/BigData59044.2023.10386820} {\path{doi:10.1109/BigData59044.2023.10386820}}.
+
+\bibitem{liu2024comparison}
+V.~B. Liu, L.~Y. Sue, Y.~Wu, Comparison of machine learning models for predicting 30-day readmission rates for patients with diabetes, Journal of Medical Artificial Intelligence 7 (2024) 23.
+\newblock \href {https://doi.org/10.21037/jmai-24-70} {\path{doi:10.21037/jmai-24-70}}.
+
+\bibitem{mishra2025prediction}
+V.~Mishra, M.~R. Tanniru, J.~Sreedharan, Prediction of 30-day readmission in diabetes management using machine learning, Computers in Biology and Medicine 195 (2025) 110616.
+\newblock \href {https://doi.org/10.1016/j.compbiomed.2025.110616} {\path{doi:10.1016/j.compbiomed.2025.110616}}.
+
+\bibitem{salim2026machine}
+S.~S. Salim, A.~A. Ibrahim, A machine learning approach for predicting 30-day hospital readmission in patients with diabetes, Healthcare 14~(9) (2026) 1185.
+\newblock \href {https://doi.org/10.3390/healthcare14091185} {\path{doi:10.3390/healthcare14091185}}.
+
+\bibitem{chowdhury2026ceiling}
+S.~S. Chowdhury, N.~Jahan, S.~Mukhopadhyay, S.~Fang, V.~R. Ramakrishnan, The ceiling is in the channel: Auditing learner gaps and measurement frontiers in clinical prediction (2026).
+\newblock \href {http://arxiv.org/abs/2609.01909} {\path{arXiv:2609.01909}}.
+
+\bibitem{dasilva2024machine}
+N.~C. da~Silva, M.~K. Albertini, A.~R. Backes, G.~d.~G. Pena, Machine learning for hospital readmission prediction in pediatric population, Computer Methods and Programs in Biomedicine 244 (2024) 107980.
+\newblock \href {https://doi.org/10.1016/j.cmpb.2023.107980} {\path{doi:10.1016/j.cmpb.2023.107980}}.
+
+\bibitem{vandengoorbergh2022harm}
+R.~van~den Goorbergh, M.~van Smeden, D.~Timmerman, B.~Van~Calster, The harm of class imbalance corrections for risk prediction models: illustration and simulation using logistic regression, Journal of the American Medical Informatics Association 29~(9) (2022) 1525--1534.
+\newblock \href {https://doi.org/10.1093/jamia/ocac093} {\path{doi:10.1093/jamia/ocac093}}.
+
+\bibitem{shwartzziv2022tabular}
+R.~Shwartz-Ziv, A.~Armon, Tabular data: Deep learning is not all you need, Information Fusion 81 (2022) 84--90.
+
+\bibitem{grinsztajn2022tree}
+L.~Grinsztajn, E.~Oyallon, G.~Varoquaux, Why do tree-based models still outperform deep learning on typical tabular data?, in: Advances in Neural Information Processing Systems, Vol.~35, 2022, pp. 507--520.
+
+\bibitem{hollmann2025accurate}
+N.~Hollmann, S.~M{\"u}ller, L.~Purucker, A.~Krishnakumar, M.~K{\"o}rfer, S.~B. Hoo, R.~T. Schirrmeister, F.~Hutter, Accurate predictions on small data with a tabular foundation model, Nature 637~(8045) (2025) 319--326.
+
+\bibitem{wang2024evaluating}
+H.~E. Wang, J.~P. Weiner, S.~Saria, H.~Kharrazi, Evaluating algorithmic bias in 30-day hospital readmission models: Retrospective analysis, Journal of Medical Internet Research 26 (2024) e47125.
+\newblock \href {https://doi.org/10.2196/47125} {\path{doi:10.2196/47125}}.
+
+\bibitem{wang2024assessing}
+H.~E. Wang, J.~P. Weiner, S.~Saria, H.~Lehmann, H.~Kharrazi, Assessing racial bias in healthcare predictive models: Practical lessons from an empirical evaluation of 30-day hospital readmission models, Journal of Biomedical Informatics 156 (2024) 104683.
+\newblock \href {https://doi.org/10.1016/j.jbi.2024.104683} {\path{doi:10.1016/j.jbi.2024.104683}}.
+
+\bibitem{lu2026fair}
+H.~Lu, J.~Xu, Fair and robust early readmission risk prediction from electronic health records via diffusion-based data augmentation and causal-invariant representation learning, Scientific Reports 16 (2026) 22277.
+\newblock \href {https://doi.org/10.1038/s41598-026-50146-5} {\path{doi:10.1038/s41598-026-50146-5}}.
+
+\bibitem{adisa2026integrated}
+I.~T. Adisa, An integrated framework for explainable, fair, and observable hospital readmission prediction: Development and validation on {MIMIC-IV}, International Journal of Research and Innovation in Applied Science 11~(6) (2026) 2045--2053.
+\newblock \href {https://doi.org/10.51584/IJRIAS.2026.11060154} {\path{doi:10.51584/IJRIAS.2026.11060154}}.
+
+\bibitem{sharma2026improving}
+S.~Sharma, M.~Vaida, Improving calibration and subgroup equity in diabetes readmission prediction using causal reweighting of {LSTM} models, Informatics in Medicine Unlocked 64 (2026) 101780.
+\newblock \href {https://doi.org/10.1016/j.imu.2026.101780} {\path{doi:10.1016/j.imu.2026.101780}}.
+
+\bibitem{vancalster2019calibration}
+B.~Van~Calster, D.~J. McLernon, M.~van Smeden, L.~Wynants, E.~W. Steyerberg, Calibration: the {Achilles} heel of predictive analytics, BMC Medicine 17 (2019) 230.
+\newblock \href {https://doi.org/10.1186/s12916-019-1466-7} {\path{doi:10.1186/s12916-019-1466-7}}.
+
+\bibitem{brier1950verification}
+G.~W. Brier, Verification of forecasts expressed in terms of probability, Monthly Weather Review 78~(1) (1950) 1--3.
+
+\bibitem{naeini2015obtaining}
+M.~P. Naeini, G.~F. Cooper, M.~Hauskrecht, Obtaining well calibrated probabilities using bayesian binning, in: Proceedings of the AAAI Conference on Artificial Intelligence, Vol.~29, 2015, pp. 2901--2907.
+
+\bibitem{guo2017calibration}
+C.~Guo, G.~Pleiss, Y.~Sun, K.~Q. Weinberger, On calibration of modern neural networks, in: Proceedings of the 34th International Conference on Machine Learning, Vol.~70, PMLR, 2017, pp. 1321--1330.
+
+\bibitem{hebertjohnson2018multicalibration}
+{\'U}.~H{\'e}bert-Johnson, M.~P. Kim, O.~Reingold, G.~N. Rothblum, Multicalibration: Calibration for the (computationally-identifiable) masses, in: Proceedings of the 35th International Conference on Machine Learning, PMLR, 2018, pp. 3087--3103.
+
+\bibitem{chakradeo2025navigating}
+K.~Chakradeo, I.~Huynh, S.~B. Balaganeshan, O.~L. Dollerup, H.~Gade-J{\o}rgensen, S.~K. Laupstad, M.~Malham, T.-L. Nguyen, A.~Hulman, T.~V. Varga, Navigating fairness aspects of clinical prediction models, BMC Medicine 23 (2025) 567.
+\newblock \href {https://doi.org/10.1186/s12916-025-04340-3} {\path{doi:10.1186/s12916-025-04340-3}}.
+
+\bibitem{riley2020calculating}
+R.~D. Riley, J.~Ensor, K.~I.~E. Snell, F.~E. Harrell, G.~P. Martin, J.~B. Reitsma, K.~G.~M. Moons, G.~Collins, M.~van Smeden, Calculating the sample size required for developing a clinical prediction model, BMJ 368 (2020) m441.
+\newblock \href {https://doi.org/10.1136/bmj.m441} {\path{doi:10.1136/bmj.m441}}.
+
+\bibitem{collins2024tripodai}
+G.~S. Collins, K.~G.~M. Moons, P.~Dhiman, R.~D. Riley, A.~L. Beam, B.~Van~Calster, M.~Ghassemi, X.~Liu, J.~B. Reitsma, M.~van Smeden, et~al., {TRIPOD+AI} statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods, BMJ 385 (2024) e078378.
+\newblock \href {https://doi.org/10.1136/bmj-2023-078378} {\path{doi:10.1136/bmj-2023-078378}}.
+
+\bibitem{jacobs1991adaptive}
+R.~A. Jacobs, M.~I. Jordan, S.~J. Nowlan, G.~E. Hinton, Adaptive mixtures of local experts, Neural Computation 3~(1) (1991) 79--87.
+
+\bibitem{shazeer2017outrageously}
+N.~Shazeer, A.~Mirhoseini, K.~Maziarz, A.~Davis, Q.~Le, G.~Hinton, J.~Dean, Outrageously large neural networks: The sparsely-gated mixture-of-experts layer, International Conference on Learning Representations (ICLR), arXiv:1701.06538 (2017).
+
+\bibitem{wolff2019probast}
+R.~F. Wolff, K.~G.~M. Moons, R.~D. Riley, P.~F. Whiting, M.~Westwood, G.~S. Collins, J.~B. Reitsma, J.~Kleijnen, S.~Mallett, {PROBAST}: A tool to assess the risk of bias and applicability of prediction model studies, Annals of Internal Medicine 170~(1) (2019) 51--58.
+\newblock \href {https://doi.org/10.7326/M18-1376} {\path{doi:10.7326/M18-1376}}.
+
+\end{thebibliography}

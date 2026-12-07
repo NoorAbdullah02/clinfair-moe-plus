@@ -28,5 +28,4 @@ paper/*.spl
 Thumbs.db
 
 # Local submission bundle build artifacts
-submission/
 ClinFair-MoE+_submission.zip

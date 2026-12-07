@@ -38,16 +38,18 @@ def check_tex(name: str, raw: str) -> None:
     for pat in (r"\bv[34]\b", r"oof_v[34]", r"56\.53"):
         for m in re.finditer(pat, tex):
             fail(f"{name}: forbidden/stale token {m.group(0)!r} near: {tex[max(0, m.start()-30):m.end()+30]!r}")
+    # Float placement was relaxed 2026-12-07: the old one-float-per-page rule
+    # (\@fpsep set to \textheight) forced near-blank pages under small floats.
+    # Check for the current relaxed settings instead of the old strict ones.
     for needle in (
-        r"\setcounter{topnumber}{1}",
-        r"\setcounter{bottomnumber}{0}",
-        r"\setcounter{totalnumber}{1}",
-        r"\setcounter{dbltopnumber}{1}",
-        r"\setlength{\@fpsep}{\textheight}",
-        r"\setlength{\@dblfpsep}{\textheight}",
+        r"\setcounter{topnumber}{2}",
+        r"\setcounter{totalnumber}{3}",
+        r"\renewcommand{\floatpagefraction}{0.75}",
     ):
         if needle not in tex:
-            fail(f"{name}: missing float-isolation setting {needle}")
+            fail(f"{name}: missing relaxed float-placement setting {needle}")
+    if r"\@fpsep" in tex or r"\@dblfpsep" in tex:
+        fail(f"{name}: old one-float-per-page \\@fpsep/\\@dblfpsep hack should not be present")
     if tex.count(r"\clearpage") < 2:
         fail(f"{name}: expected \\clearpage before back-matter and references")
     m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, re.S)

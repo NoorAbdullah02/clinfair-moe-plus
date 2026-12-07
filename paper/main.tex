@@ -17,19 +17,20 @@
 \tolerance=1200
 \raggedbottom % avoid LaTeX stretching interline spacing to fill columns before a forced float page
 
-% Enforce strictly at most ONE figure or table per page (on both text pages and [p] float-only pages)
-\setcounter{topnumber}{1}
-\setcounter{bottomnumber}{0}
-\setcounter{totalnumber}{1}
-\setcounter{dbltopnumber}{1}
-\renewcommand{\topfraction}{0.85}
-\renewcommand{\dbltopfraction}{0.85}
-\makeatletter
-\AtBeginDocument{%
-  \setlength{\@fpsep}{\textheight}%
-  \setlength{\@dblfpsep}{\textheight}%
-}
-\makeatother
+% Relaxed float placement (2026-12-07): the earlier strict one-float-per-page
+% rule (\@fpsep set to \textheight) forced entire pages to sit mostly blank
+% under a single small table or figure. These settings let LaTeX pack floats
+% normally while still favoring top-of-page/column placement.
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{1}
+\setcounter{totalnumber}{3}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.5}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.75}
 \newsavebox{\fitbox}
 \newcommand{\fitto}[1]{%
   \sbox{\fitbox}{#1}%
@@ -76,14 +77,18 @@
 \textbf{Conclusion:} ClinFair-MoE+ delivers auditable, calibrated, equitable readmission triage at $139.2$\,ms per $1{,}000$ patients, with a modest discrimination gain and a widened intersectional FPR gap as stated costs.
 \end{abstract}
 
-%% Elsevier Highlights (3-5 bullets, <= 85 chars each including spaces)
-\begin{highlights}
-\item Pre-split SMOTE and patient overlap inflate UCI 296 AUROC from 0.6060 to 0.9589.
-\item ClinFair-MoE+ reaches 0.6873 AUROC (Holm p=0.00037 vs LGBM), 0.2446 PR-AUC.
-\item Budgeted and Smooth-EO triage cuts age gap 46.2\% and lifts missing-race TPR 160.9\%.
-\item Unity calibration (CITL -0.0007, slope 1.034) holds across 15 demographic strata.
-\item Evaluated across 4 OOD shifts, eICU-CRD, MIMIC-IV, and cross-task public cohorts.
-\end{highlights}
+%% Elsevier Highlights: submitted as the separate required file paper/highlights.txt
+%% (5 bullets, <= 85 chars each), per AIM's Guide for Authors ("Submit highlights as
+%% a separate editable file..."). The \highlights environment forces its own near-
+%% blank page via elsarticle.cls's hard-coded \pagebreak\clearpage, so it is left out
+%% of the merged PDF (2026-12-07) rather than duplicated and wasting a page here.
+%% \begin{highlights}
+%% \item Pre-split SMOTE and patient overlap inflate UCI 296 AUROC from 0.6060 to 0.9589.
+%% \item ClinFair-MoE+ reaches 0.6873 AUROC (Holm p=0.00037 vs LGBM), 0.2446 PR-AUC.
+%% \item Budgeted and Smooth-EO triage cuts age gap 46.2\% and lifts missing-race TPR 160.9\%.
+%% \item Unity calibration (CITL -0.0007, slope 1.034) holds across 15 demographic strata.
+%% \item Evaluated across 4 OOD shifts, eICU-CRD, MIMIC-IV, and cross-task public cohorts.
+%% \end{highlights}
 
 \begin{keyword}
 Diabetic readmission \sep Algorithmic fairness \sep Mixture of experts \sep Probability calibration \sep Data leakage \sep Decision curve analysis

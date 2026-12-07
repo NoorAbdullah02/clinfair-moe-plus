@@ -66,7 +66,7 @@ def check_docclass() -> None:
     rev = (PAPER / "main_review.tex").read_text(encoding="utf-8")
     if r"\documentclass[final,3p,times,twocolumn]{elsarticle}" not in main:
         fail("main.tex: unexpected documentclass")
-    if r"\documentclass[review,12pt]{elsarticle}" not in rev:
+    if r"\documentclass[review,12pt,times]{elsarticle}" not in rev:
         fail("main_review.tex: unexpected documentclass")
 
 

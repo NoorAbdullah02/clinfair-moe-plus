@@ -645,23 +645,29 @@ During the preparation of this work, the authors used Claude (Anthropic) and oth
 \renewcommand{\thetable}{S\arabic{table}}
 \setcounter{table}{0}
 
-\begin{table*}[htbp]
+\begin{table}[htbp]
 \centering
 \caption{PROBAST Risk-of-Bias and Applicability Assessment \cite{wolff2019probast}}
 \label{tab:probast}
-\footnotesize\setlength{\tabcolsep}{4.5pt}
-\fitto{\begin{tabular}{@{}lllp{7.2cm}@{}}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\fitto{\begin{tabular}{@{}p{2.1cm}p{2.0cm}p{2.0cm}@{}}
 \toprule
-PROBAST Domain & Primary (UCI 296) & External / Cross-Task & Justification \\
+\multicolumn{3}{@{}l}{\textbf{1. Participants} --- Primary: \textbf{Low Risk}; External: Unclear Applicability} \\
+\multicolumn{3}{@{}p{7.9cm}@{}}{\footnotesize Consecutive non-expired stays across 130 US hospitals ($N=99{,}343$, excluding expired/hospice IDs); applicability unclear for modern EHRs due to 1999--2008 coding and small Demo cohorts (\texttt{MIMIC-IV} $N=260$, \texttt{eICU-CRD} $N=2{,}280$).} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textbf{2. Predictors} --- Primary: \textbf{Low Risk}; External: \textbf{Low Risk}} \\
+\multicolumn{3}{@{}p{7.9cm}@{}}{\footnotesize Predictors (demographics, ICD-9 hierarchy, medication escalation, utilization, missingness flags) are defined at/before discharge; TE/frequency maps fitted strictly in-fold.} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textbf{3. Outcome} --- Primary: \textbf{Low Risk}; External: Unclear / Indirect} \\
+\multicolumn{3}{@{}p{7.9cm}@{}}{\footnotesize UCI 296 (\texttt{<30}) and \texttt{MIMIC-IV} (\texttt{readmit\_30d}) use 30-day endpoints; \texttt{eICU-CRD} uses a \texttt{has\_next\_stay} proxy; \texttt{CDC BRFSS} and \texttt{UCI Heart} are cross-task outcomes.} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textbf{4. Analysis} --- Primary: \textbf{Low Risk}; External: \textbf{Low Risk}} \\
+\multicolumn{3}{@{}p{7.9cm}@{}}{\footnotesize $\text{EPV}=110.9$ ($5.38\times$ Riley minimum), strict patient-disjoint \texttt{StratifiedGroupKFold}, no SMOTE leakage, full calibration slopes, Holm-DeLong, 1,000-patient CIs, and 3-seed stability.} \\
 \midrule
-1. Participants & \textbf{Low Risk} & Unclear Applicability & Consecutive non-expired stays across 130 US hospitals ($N=99{,}343$, excluding expired/hospice IDs); applicability unclear for modern EHRs due to 1999--2008 coding and small Demo cohorts (\texttt{MIMIC-IV} $N=260$, \texttt{eICU-CRD} $N=2{,}280$). \\
-2. Predictors & \textbf{Low Risk} & \textbf{Low Risk} & Predictors (demographics, ICD-9 hierarchy, medication escalation, utilization, missingness flags) are defined at/before discharge; TE/frequency maps fitted strictly in-fold. \\
-3. Outcome & \textbf{Low Risk} & Unclear / Indirect & UCI 296 (\texttt{<30}) and \texttt{MIMIC-IV} (\texttt{readmit\_30d}) use 30-day endpoints; \texttt{eICU-CRD} uses a \texttt{has\_next\_stay} proxy; \texttt{CDC BRFSS} and \texttt{UCI Heart} are cross-task outcomes. \\
-4. Analysis & \textbf{Low Risk} & \textbf{Low Risk} & $\text{EPV}=110.9$ ($5.38\times$ Riley minimum), strict patient-disjoint \texttt{StratifiedGroupKFold}, no SMOTE leakage, full calibration slopes, Holm-DeLong, 1,000-patient CIs, and 3-seed stability. \\
-\midrule
-\textbf{Overall} & \textbf{Low Risk} & Unclear / Proxy Caveat & Primary internal evaluation is low risk across all 4 domains; external validation on large modern EHRs remains future work. \\
+\multicolumn{3}{@{}l}{\textbf{Overall} --- Primary: \textbf{Low Risk}; External: Unclear / Proxy Caveat} \\
+\multicolumn{3}{@{}p{7.9cm}@{}}{\footnotesize Primary internal evaluation is low risk across all 4 domains; external validation on large modern EHRs remains future work.} \\
 \bottomrule
 \end{tabular}}
-\end{table*}
+\end{table}
 
 \end{document}

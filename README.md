@@ -30,7 +30,9 @@
 │   └── DATA.md               # Dataset sources, licenses, and notebook mapping
 ├── scripts/
 │   ├── verify_outputs.py     # Integrity check for figures, JSON, and headline metrics
-│   └── check_manuscript.py   # Manuscript guardrail and consistency checks
+│   ├── check_manuscript.py   # Manuscript guardrail and consistency checks
+│   └── build_submission_bundle.sh  # Rebuilds submission/ (cover letter, highlights,
+│                              # supplementary docx/pdf, manuscript.pdf) from paper/ sources
 ├── notebooks/                # 17 numbered Jupyter notebooks (01 -> 17)
 ├── data/
 │   ├── raw/                  # UCI 296 raw files (ignored in git; see docs/DATA.md)
@@ -100,6 +102,8 @@ python3 scripts/check_manuscript.py    # LaTeX guardrails, bib/cite match, abstr
 ```
 
 Run a subset of notebooks with `FROM=14 TO=16 bash run_all.sh`.
+
+- **Build the Editorial Manager submission bundle** (requires `pandoc`): `bash scripts/build_submission_bundle.sh` recompiles `paper/main_review.tex`, regenerates `cover_letter`/`highlights`/supplementary `.docx`/`.pdf` files from their `.md`/`.txt` sources, and rebuilds the gitignored `submission/` folder (manuscript PDF, cover letter, highlights, graphical abstract, TRIPOD+AI/PROBAST supplementary files, figures). See `paper/SUBMISSION_GUIDE.md` for the full checklist.
 
 ## Citation
 

@@ -89,5 +89,5 @@ Machine-readable sources:
 ## 4. Repository Map
 - `notebooks/01`–`17`: Complete end-to-end experimental & figure pipeline (`14` = EPV/slopes/graphical abstract, `15` = `fig1–fig10`, `16` = `ClinFair-MoE+` upgrade + patient-clustered bootstrap/Holm/intersectional audit, `17` = 3-seed stability replication).
 - `figures/fig1`–`fig11` + `graphical_abstract` (`.pdf` and 300-DPI `.png`).
-- `scripts/`: `verify_outputs.py` (figures + pinned headline metrics), `check_manuscript.py` (run after every manuscript edit).
+- `scripts/`: `verify_outputs.py` (figures + pinned headline metrics), `check_manuscript.py` (run after every manuscript edit), `build_submission_bundle.sh` (recompiles `main_review.tex`, regenerates cover-letter/highlights/supplementary `.docx`/`.pdf` via `pandoc`, and rebuilds the gitignored `submission/` folder — run this after any change under `paper/` or `figures/` that should reach the submission bundle).
 - `paper/`: `main.tex`, `main.pdf`, `main_review.tex`, `main_review.pdf`, `refs.bib`, `cover_letter.md`, `highlights.txt`, `tripod_ai_checklist.md`, `AUTHOR_INFO.md`, `SUBMISSION_GUIDE.md`.

@@ -1,13 +1,13 @@
 To the Editor-in-Chief  
-*Computers in Biology and Medicine* (Elsevier)  
+*Artificial Intelligence in Medicine* (Elsevier)  
 
 **Subject:** Manuscript Submission — *"Development and Multi-Cohort Evaluation of ClinFair-MoE+: Patient-Disjoint, Leakage-Audited, Subgroup-Calibrated Mixture-of-Experts for Equitable 30-Day Diabetic Readmission Triage"* (Subscription / Non-Open-Access Route, \$0 APC)
 
 Dear Editor-in-Chief,
 
-We respectfully submit our original research manuscript entitled **"Development and Multi-Cohort Evaluation of ClinFair-MoE+: Patient-Disjoint, Leakage-Audited, Subgroup-Calibrated Mixture-of-Experts for Equitable 30-Day Diabetic Readmission Triage"** for consideration as a Full-Length Original Research Article in *Computers in Biology and Medicine* (selecting the **Subscription publishing model with zero Article Processing Charge**).
+We respectfully submit our original research manuscript entitled **"Development and Multi-Cohort Evaluation of ClinFair-MoE+: Patient-Disjoint, Leakage-Audited, Subgroup-Calibrated Mixture-of-Experts for Equitable 30-Day Diabetic Readmission Triage"** for consideration as a Full-Length Original Research Article in *Artificial Intelligence in Medicine* (selecting the **Subscription publishing model with zero Article Processing Charge**).
 
-### Scientific Significance & Fit with *Computers in Biology and Medicine*
+### Scientific Significance & Fit with *Artificial Intelligence in Medicine*
 Predicting unplanned 30-day hospital readmission among patients with diabetes remains a foundational clinical informatics challenge where published machine learning claims suffer from two unresolved translational failures:
 1. **Widespread Methodological Leakage:** Pre-split synthetic oversampling (SMOTE) and row-level cross-validation across repeat patient admissions systematically inflate reported benchmark AUROCs on *Diabetes 130-US Hospitals* (UCI ID 296) above 0.90. Under strict patient-grouped cross-validation (`StratifiedGroupKFold`) paired with strictly in-fold resampling, we demonstrate that honest generalization drops sharply (`0.9589 -> 0.6060`).
 2. **Severe Demographic & Documentation Disparities under Realistic Budgets:** At clinically realistic 15% hospital post-discharge nurse-navigation capacities, standard gradient-boosted models produce extreme recall disparities (`Age TPR Gap = 0.477`, pediatric/adolescent recall `0.150`, and `Missing-Race TPR = 0.122`).

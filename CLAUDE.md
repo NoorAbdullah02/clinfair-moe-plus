@@ -10,7 +10,7 @@ This file records the complete, verified experimental results, architecture, fil
 - **ORCID (corresponding author):** `0009-0002-7193-4284`
 - **Co-Author:** A.B.M. Kabir Hossain (CRediT: Supervision, Resources, Writing – review & editing) — added 2026-12-07
 - **Affiliation (both authors):** Department of Information and Communication Engineering, Bangladesh Army University of Engineering & Technology (BAUET), Qadirabad Cantonment, Natore, Bangladesh (per `paper/main.tex`, `paper/AUTHOR_INFO.md`, `CITATION.cff`)
-- **Target Journal:** *Computers in Biology and Medicine* (Elsevier) — also compatible with *Artificial Intelligence in Medicine*
+- **Target Journal:** *Artificial Intelligence in Medicine* (Elsevier, Q1) — switched from *Computers in Biology and Medicine* 2026-12-07 at author's request; same `elsarticle` template family, `\journal{}` line updated in `paper/main.tex`/`paper/main_review.tex`. The AIM Guide for Authors page (sciencedirect.com) blocks automated fetches (HTTP 403); verify abstract-length, highlights, and graphical-abstract rules manually on the journal site before final submission.
 - **Publishing Model:** **Subscription (\$0 APC / Non-Open-Access)**
 - **Template Files:**
   - Two-column proof: `paper/main.tex` -> `paper/main.pdf` (`\documentclass[final,3p,times,twocolumn]{elsarticle}`)

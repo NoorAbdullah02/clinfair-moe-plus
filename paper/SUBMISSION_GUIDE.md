@@ -1,7 +1,7 @@
 # Elsevier Submission Guide & Archiving Checklist
 
 ## 1. Portal Settings
-- **Target Journal:** *Computers in Biology and Medicine* (or *Artificial Intelligence in Medicine*)
+- **Target Journal:** *Artificial Intelligence in Medicine* (Elsevier, Q1)
 - **Article Type:** Full Length Article (Original Research)
 - **Publishing Model:** Subscription (`$0` APC — Non-Open-Access)
 - **Corresponding Author:** Sheikh Noor Abdullah (`sheikhnoorabdullah02@gmail.com`, ORCID `0009-0002-7193-4284`)

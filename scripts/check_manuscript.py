@@ -50,7 +50,10 @@ def check_tex(name: str, raw: str) -> None:
             fail(f"{name}: missing relaxed float-placement setting {needle}")
     if r"\@fpsep" in tex or r"\@dblfpsep" in tex:
         fail(f"{name}: old one-float-per-page \\@fpsep/\\@dblfpsep hack should not be present")
-    if tex.count(r"\clearpage") < 2:
+    # Exactly one \clearpage is required (before Back-Matter & References, per
+    # CLAUDE.md Section 3); a second one before "Supplementary Material" was
+    # removed 2026-12-07 because it forced a near-blank heading-only page.
+    if tex.count(r"\clearpage") < 1:
         fail(f"{name}: expected \\clearpage before back-matter and references")
     m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, re.S)
     if not m:
@@ -126,8 +129,14 @@ def check_numbers() -> None:
 
 
 def check_sync() -> None:
-    """main.tex and main_review.tex must expose the same set of numeric tokens."""
-    num = re.compile(r"\d+\.\d{2,}")
+    """main.tex and main_review.tex must expose the same set of numeric tokens.
+
+    Excludes numbers immediately followed by a LaTeX length unit (cm, pt, in,
+    em, ex, mm): these are typographic layout values (column widths, spacing)
+    that legitimately differ between the twocolumn final layout and the
+    single-column review layout, not scientific results that must match.
+    """
+    num = re.compile(r"\d+\.\d{2,}(?!\s*(?:cm|pt|in|em|ex|mm)\b)")
     a = set(num.findall(strip_comments((PAPER / "main.tex").read_text(encoding="utf-8"))))
     b = set(num.findall(strip_comments((PAPER / "main_review.tex").read_text(encoding="utf-8"))))
     only_a, only_b = a - b, b - a

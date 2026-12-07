@@ -589,21 +589,21 @@ From a hospital implementation standpoint, our ablation and Smooth-EO findings o
 
 Although post-hoc \texttt{Budgeted EO} is our primary empirical result, group-specific decision thresholds may be restricted by anti-discrimination law, clinical governance, or EHR vendor policy in some jurisdictions \cite{chen2021ethical,hardt2016equality,bird2020fairlearn}, meaning group-differentiated cutoffs are not universally deployable and could be construed as disparate treatment even when their aim is to reduce disparate impact. We therefore position Budgeted EO as a decision-support audit tool requiring local ethical, legal, and clinical-governance review before use, not as an automated policy. When uniform scoring cutoffs are mandated, single-cutoff \textbf{Smooth-EO} provides a policy-compatible fallback that embeds the Equalized Opportunity penalty during router/calibration training and applies one shared threshold at inference.
 
-\begin{table*}[tp]
+\begin{table}[htbp]
 \centering
 \caption{Deployment Decision Matrix Comparing Global, Budgeted EO, and Single-Cutoff Smooth-EO Triage}
 \label{tab:deploy_matrix}
-\footnotesize\setlength{\tabcolsep}{4.5pt}
-\fitto{\begin{tabular}{@{}lllllc@{}}
+\tiny\setlength{\tabcolsep}{2.2pt}
+\fitto{\begin{tabular}{@{}p{1.55cm}p{2.3cm}p{1.5cm}p{1.65cm}p{1.65cm}c@{}}
 \toprule
-Triage Strategy & Fairness Gain & Budget Adherence & Legal / Policy Acceptability & Implementation Complexity & AUROC \\
+Triage Strategy & Fairness Gain & Budget Adherence & Legal / Policy & Implementation & AUROC \\
 \midrule
-Global Threshold (No Fairness) & None (Age Gap 0.448; Miss-Race 0.128) & Exact (15.00\%) & High (single uniform cutoff) & Low (one quantile cutoff) & 0.6873 \\
-Post-Hoc Budgeted EO (Group Cutoffs) & Large (Age Gap 0.256; Miss-Race 0.319) & Strict (14.92\% via bisection) & Jurisdiction-dependent (may be restricted) & Moderate (stratum cutoff table) & 0.6873 \\
-Single-Cutoff Smooth-EO ($\lambda_{\text{EO}}=0.25$--$3.0$) & Comparable (Age Gap 0.244--0.295; Miss-Race 0.255--0.335) & Approximate ($\approx$15\% global cutoff) & High (uniform cutoff at inference) & Low at inference (single threshold) & 0.6835--0.6865 \\
+Global Threshold (No Fairness) & None (Age Gap 0.448; Miss-Race 0.128) & Exact (15.00\%) & High (single cutoff) & Low (quantile cutoff) & 0.6873 \\
+Post-Hoc Budgeted EO (Group Cutoffs) & Large (Age Gap 0.256; Miss-Race 0.319) & Strict (14.92\% via bisection) & Jurisdiction-dependent & Moderate (stratum table) & 0.6873 \\
+Single-Cutoff Smooth-EO ($\lambda_{\text{EO}}=0.25$--$3.0$) & Comparable (Age Gap 0.244--0.295; Miss-Race 0.255--0.335) & Approx.\ ($\approx$15\% global) & High (uniform cutoff) & Low (single threshold) & 0.6835--0.6865 \\
 \bottomrule
 \end{tabular}}
-\end{table*}
+\end{table}
 
 \subsection{Remaining Study Limitations}
 \label{sec:limitations_text}
@@ -640,12 +640,11 @@ During the preparation of this work, the authors used Claude (Anthropic) and oth
 \bibliographystyle{elsarticle-num}
 \bibliography{refs}
 
-\clearpage
 \section*{Supplementary Material}
 \renewcommand{\thetable}{S\arabic{table}}
 \setcounter{table}{0}
 
-\begin{table*}[hp]
+\begin{table*}[htbp]
 \centering
 \caption{PROBAST Risk-of-Bias and Applicability Assessment \cite{wolff2019probast}}
 \label{tab:probast}

@@ -167,6 +167,10 @@ Adisa (2026) \cite{adisa2026integrated} & SHAP + fair readmission on MIMIC-IV & 
 \textbf{ClinFair-MoE+ (Ours)} & \textbf{UCI 296 + 5 external EHR cohorts} & \textbf{3 Coh.} & \textbf{$5$--$30\%$} & \textbf{Age/Race} & \textbf{$+161\%$} & \textbf{Both} & \textbf{4+5} \\
 \bottomrule
 \end{tabular}}
+\begin{tablenotes}
+\small
+\item $\checkmark$ = fully addressed; $\times$ = not addressed; --- = not applicable (no predictive model). \textbf{Patient Split}: $\checkmark$ = patient-grouped split enforced; \texttt{Enc.} = encounter-level (not patient-grouped) split; \texttt{Concept} = conceptual/framework paper, no empirical split. \textbf{Cap. Budget}: capacity-constrained triage budget (\texttt{Partial} = budget discussed but not jointly optimized with fairness). \textbf{Subg. Calib.}: subgroup-level probability calibration (\texttt{Criteria} = calibration criteria proposed, not empirically validated). \textbf{Miss-Race}: explicit handling of missing-race documentation. \textbf{EO Modes}: Equalized Opportunity deployment mode (\texttt{Post} = post-hoc thresholding only; \texttt{In-proc} = in-processing training penalty only; \texttt{Both} = both modes, our contribution). \textbf{Ext./OOD}: evaluated on external or out-of-distribution cohorts beyond the primary training cohort.
+\end{tablenotes}
 \end{table}
 
 % ==============================================================================

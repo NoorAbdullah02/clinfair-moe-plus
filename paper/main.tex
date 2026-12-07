@@ -165,6 +165,10 @@ Adisa (2026) \cite{adisa2026integrated} & SHAP + fair readmission on MIMIC-IV & 
 \textbf{ClinFair-MoE+ (Ours)} & \textbf{UCI 296 + 5 external EHR cohorts} & \textbf{3 Coh.} & \textbf{$5$--$30\%$} & \textbf{Age/Race} & \textbf{$+161\%$} & \textbf{Both} & \textbf{4+5} \\
 \bottomrule
 \end{tabular}}
+\begin{tablenotes}
+\small
+\item $\checkmark$ = fully addressed; $\times$ = not addressed; --- = not applicable (no predictive model). \textbf{Patient Split}: $\checkmark$ = patient-grouped split enforced; \texttt{Enc.} = encounter-level (not patient-grouped) split; \texttt{Concept} = conceptual/framework paper, no empirical split. \textbf{Cap. Budget}: capacity-constrained triage budget (\texttt{Partial} = budget discussed but not jointly optimized with fairness). \textbf{Subg. Calib.}: subgroup-level probability calibration (\texttt{Criteria} = calibration criteria proposed, not empirically validated). \textbf{Miss-Race}: explicit handling of missing-race documentation. \textbf{EO Modes}: Equalized Opportunity deployment mode (\texttt{Post} = post-hoc thresholding only; \texttt{In-proc} = in-processing training penalty only; \texttt{Both} = both modes, our contribution). \textbf{Ext./OOD}: evaluated on external or out-of-distribution cohorts beyond the primary training cohort.
+\end{tablenotes}
 \end{table*}
 
 % ==============================================================================
@@ -589,21 +593,21 @@ From a hospital implementation standpoint, our ablation and Smooth-EO findings o
 
 Although post-hoc \texttt{Budgeted EO} is our primary empirical result, group-specific decision thresholds may be restricted by anti-discrimination law, clinical governance, or EHR vendor policy in some jurisdictions \cite{chen2021ethical,hardt2016equality,bird2020fairlearn}, meaning group-differentiated cutoffs are not universally deployable and could be construed as disparate treatment even when their aim is to reduce disparate impact. We therefore position Budgeted EO as a decision-support audit tool requiring local ethical, legal, and clinical-governance review before use, not as an automated policy. When uniform scoring cutoffs are mandated, single-cutoff \textbf{Smooth-EO} provides a policy-compatible fallback that embeds the Equalized Opportunity penalty during router/calibration training and applies one shared threshold at inference.
 
-\begin{table}[htbp]
+\begin{table*}[tp]
 \centering
 \caption{Deployment Decision Matrix Comparing Global, Budgeted EO, and Single-Cutoff Smooth-EO Triage}
 \label{tab:deploy_matrix}
-\tiny\setlength{\tabcolsep}{2.2pt}
-\fitto{\begin{tabular}{@{}p{1.55cm}p{2.3cm}p{1.5cm}p{1.65cm}p{1.65cm}c@{}}
+\footnotesize\setlength{\tabcolsep}{4.5pt}
+\fitto{\begin{tabular}{@{}lllllc@{}}
 \toprule
-Triage Strategy & Fairness Gain & Budget Adherence & Legal / Policy & Implementation & AUROC \\
+Triage Strategy & Fairness Gain & Budget Adherence & Legal / Policy Acceptability & Implementation Complexity & AUROC \\
 \midrule
-Global Threshold (No Fairness) & None (Age Gap 0.448; Miss-Race 0.128) & Exact (15.00\%) & High (single cutoff) & Low (quantile cutoff) & 0.6873 \\
-Post-Hoc Budgeted EO (Group Cutoffs) & Large (Age Gap 0.256; Miss-Race 0.319) & Strict (14.92\% via bisection) & Jurisdiction-dependent & Moderate (stratum table) & 0.6873 \\
-Single-Cutoff Smooth-EO ($\lambda_{\text{EO}}=0.25$--$3.0$) & Comparable (Age Gap 0.244--0.295; Miss-Race 0.255--0.335) & Approx.\ ($\approx$15\% global) & High (uniform cutoff) & Low (single threshold) & 0.6835--0.6865 \\
+Global Threshold (No Fairness) & None (Age Gap 0.448; Miss-Race 0.128) & Exact (15.00\%) & High (single uniform cutoff) & Low (one quantile cutoff) & 0.6873 \\
+Post-Hoc Budgeted EO (Group Cutoffs) & Large (Age Gap 0.256; Miss-Race 0.319) & Strict (14.92\% via bisection) & Jurisdiction-dependent (may be restricted) & Moderate (stratum cutoff table) & 0.6873 \\
+Single-Cutoff Smooth-EO ($\lambda_{\text{EO}}=0.25$--$3.0$) & Comparable (Age Gap 0.244--0.295; Miss-Race 0.255--0.335) & Approximate ($\approx$15\% global cutoff) & High (uniform cutoff at inference) & Low at inference (single threshold) & 0.6835--0.6865 \\
 \bottomrule
 \end{tabular}}
-\end{table}
+\end{table*}
 
 \subsection{Remaining Study Limitations}
 \label{sec:limitations_text}

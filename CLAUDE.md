@@ -15,7 +15,8 @@ This file records the complete, verified experimental results, architecture, fil
 - **Template Files:**
   - Two-column proof: `paper/main.tex` -> `paper/main.pdf` (`\documentclass[final,3p,times,twocolumn]{elsarticle}`)
   - Submission review copy: `paper/main_review.tex` -> `paper/main_review.pdf` (`\documentclass[review,12pt]{elsarticle}` + `times,mathptmx` + `geometry[margin=0.9in]` + `\sloppy`, single-column `table`/`figure`)
-  - Bibliography: `paper/refs.bib` (**52 verified BibTeX entries**, `elsarticle-num`, all 52/52 cited — added `chowdhury2026ceiling` 2026-12-07 as an independent external-validation citation for the identical patient-grouped cohort)
+  - Bibliography: `paper/refs.bib` (**54 verified BibTeX entries**, `elsarticle-num`, all 54/54 cited — added `chowdhury2026ceiling` [external-validation], `janosi1989heart` and `cdc2017diabetes` [formal dataset citations for UCI Heart / UCI CDC BRFSS, previously named but uncited] on 2026-12-07)
+- **AIM compliance pass (2026-12-07, against the user-supplied Guide for Authors text):** abstract ≤250 words (220 ✓), highlights 3–5 bullets ≤85 chars (5, max 83 ✓), keywords 1–7 (6 ✓), title-page affiliation uses lowercase superscript letters ✓, Generative AI declaration names the tool ("Claude (Anthropic)") per AIM's example wording, gender field clarified per SAGER guidance (administrative sex category, not self-reported identity), Subscription/\$0-APC route confirmed available (AIM "Supports open access" but also offers subscription articles). Reference truncation (AIM wants first 6 authors + "et al."; `elsarticle-num.bst` truncates at 9) is a post-acceptance proof-stage fix per the journal's own guide and was left as-is.
 
 ---
 
@@ -77,7 +78,7 @@ Machine-readable sources:
 2. **Never use stale metrics** (`56.53 ms`, `0.6852` as headline Ours, or `P=84` as sole total dimensionality).
 3. **Preserve LaTeX float isolation:** Keep `topnumber=1`, `bottomnumber=0`, `totalnumber=1`, `dbltopnumber=1`, `\AtBeginDocument{\setlength{\@fpsep}{\textheight}\setlength{\@dblfpsep}{\textheight}}`, `[tp]` float specifiers, and `\clearpage` before Back-Matter & `References`.
 4. **Keep `main.tex` and `main_review.tex` synced:** Whenever editing `paper/main.tex`, regenerate `paper/main_review.tex` (`review,12pt` + `times,mathptmx` + `geometry[margin=0.9in]` + `\sloppy` + single-column `table`/`figure`) and run 3-pass `pdflatex + bibtex`.
-5. **Keep all 52 BibTeX keys cited (`paper/refs.bib`)** and verify `Highlights <= 85 chars/bullet` (`paper/highlights.txt`) and `Abstract <= 250 words`.
+5. **Keep all 54 BibTeX keys cited (`paper/refs.bib`)** and verify `Highlights <= 85 chars/bullet` (`paper/highlights.txt`) and `Abstract <= 250 words`.
 
 ---
 

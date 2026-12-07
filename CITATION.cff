@@ -10,8 +10,11 @@ authors:
   - family-names: Abdullah
     given-names: Sheikh Noor
     email: sheikhnoorabdullah02@gmail.com
-    affiliation: "Bangladesh Army University of Engineering & Technology (BAUET), Qadirabad, Natore, Bangladesh"
-    orcid: "https://orcid.org/0000-0000-0000-0000"
+    affiliation: "Department of Information and Communication Engineering, Bangladesh Army University of Engineering & Technology (BAUET), Qadirabad Cantonment, Natore, Bangladesh"
+    orcid: "https://orcid.org/0009-0002-7193-4284"
+  - family-names: Hossain
+    given-names: A.B.M. Kabir
+    affiliation: "Department of Information and Communication Engineering, Bangladesh Army University of Engineering & Technology (BAUET), Qadirabad Cantonment, Natore, Bangladesh"
 keywords:
   - diabetic readmission
   - algorithmic fairness

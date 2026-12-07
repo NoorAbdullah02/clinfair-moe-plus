@@ -120,4 +120,5 @@ If you use this code or benchmark audit, please cite:
 
 - **Code:** Released under the [MIT License](LICENSE).
 - **Manuscript text & figures:** CC-BY-4.0 (see [LICENSE](LICENSE)).
-- **Corresponding Author:** Sheikh Noor Abdullah (`sheikhnoorabdullah02@gmail.com`).
+- **Corresponding Author:** Sheikh Noor Abdullah (`sheikhnoorabdullah02@gmail.com`, ORCID `0009-0002-7193-4284`).
+- **Co-Author:** A.B.M. Kabir Hossain.

@@ -7,7 +7,9 @@ This file records the complete, verified experimental results, architecture, fil
 ## 1. Author & Submission Metadata
 - **Corresponding Author:** Sheikh Noor Abdullah
 - **Email:** `sheikhnoorabdullah02@gmail.com`
-- **Affiliation:** Bangladesh Army University of Engineering & Technology (BAUET), Qadirabad, Natore, Bangladesh (per `paper/main.tex`, `paper/AUTHOR_INFO.md`, `CITATION.cff` — this ledger previously had a stale affiliation, corrected 2026-12-07)
+- **ORCID (corresponding author):** `0009-0002-7193-4284`
+- **Co-Author:** A.B.M. Kabir Hossain (CRediT: Supervision, Resources, Writing – review & editing) — added 2026-12-07
+- **Affiliation (both authors):** Department of Information and Communication Engineering, Bangladesh Army University of Engineering & Technology (BAUET), Qadirabad Cantonment, Natore, Bangladesh (per `paper/main.tex`, `paper/AUTHOR_INFO.md`, `CITATION.cff`)
 - **Target Journal:** *Computers in Biology and Medicine* (Elsevier) — also compatible with *Artificial Intelligence in Medicine*
 - **Publishing Model:** **Subscription (\$0 APC / Non-Open-Access)**
 - **Template Files:**

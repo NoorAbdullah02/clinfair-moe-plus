@@ -4,7 +4,8 @@
 - **Target Journal:** *Computers in Biology and Medicine* (or *Artificial Intelligence in Medicine*)
 - **Article Type:** Full Length Article (Original Research)
 - **Publishing Model:** Subscription (`$0` APC — Non-Open-Access)
-- **Corresponding Author:** Sheikh Noor Abdullah (`sheikhnoorabdullah02@gmail.com`)
+- **Corresponding Author:** Sheikh Noor Abdullah (`sheikhnoorabdullah02@gmail.com`, ORCID `0009-0002-7193-4284`)
+- **Co-Author:** A.B.M. Kabir Hossain
 
 ## 2. Pre-Submission Checklist
 - [x] `paper/main_review.pdf` compiled cleanly (3-pass `pdflatex + bibtex`, zero undefined references, zero `??`)
@@ -35,4 +36,4 @@
    - `README.md`
    - `CITATION.cff`
    - Data/Code Availability in `paper/main.tex` and `paper/main_review.tex`
-5. Optionally add your ORCID iD (`https://orcid.org`) to `CITATION.cff` and the journal portal.
+5. Corresponding-author ORCID (`0009-0002-7193-4284`) is already set in `CITATION.cff`, `paper/main.tex`, and `paper/main_review.tex`; add it to the journal portal profile as well.

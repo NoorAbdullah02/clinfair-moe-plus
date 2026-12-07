@@ -20,10 +20,11 @@ Predicting unplanned 30-day hospital readmission among patients with diabetes re
 
 We also disclose the manuscript's own stated limitations for the Editor's consideration: single-institution retrospective data (1999–2008), group-specific decision thresholds that may require local ethical/legal governance review before deployment (for which we provide a single-cutoff Smooth-EO fallback), and small open external validation cohorts (eICU-CRD, MIMIC-IV/III demo releases) pending full credentialed multi-center confirmation.
 
-This manuscript represents original, unpublished work that is not under consideration elsewhere. The author has reviewed and approved the final version and consents to its submission under the Subscription publishing route.
+This manuscript represents original, unpublished work that is not under consideration elsewhere. Both authors have reviewed and approved the final version and consent to its submission under the Subscription publishing route.
 
 Sincerely,  
 
-**Sheikh Noor Abdullah**, Corresponding Author  
-Bangladesh Army University of Engineering & Technology (BAUET), Qadirabad, Natore, Bangladesh  
+**Sheikh Noor Abdullah**, Corresponding Author (ORCID: 0009-0002-7193-4284)  
+**A.B.M. Kabir Hossain**, Co-Author  
+Department of Information and Communication Engineering, Bangladesh Army University of Engineering & Technology (BAUET), Qadirabad Cantonment, Natore, Bangladesh  
 Email: `sheikhnoorabdullah02@gmail.com`

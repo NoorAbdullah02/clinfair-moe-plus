@@ -110,8 +110,8 @@ Run a subset of notebooks with `FROM=14 TO=16 bash run_all.sh`.
 If you use this code or benchmark audit, please cite:
 
 ```bibtex
-@software{abdullah2026clinfairmoeplus,
-  author       = {Abdullah, Sheikh Noor},
+@software{hossain2026clinfairmoeplus,
+  author       = {Hossain, A.B.M. Kabir and Abdullah, Sheikh Noor},
   title        = {{ClinFair-MoE+: Leakage-Free, Subgroup-Calibrated Mixture-of-Experts for Equitable 30-Day Diabetic Readmission Triage}},
   year         = {2026},
   version      = {1.0.0},
@@ -124,5 +124,5 @@ If you use this code or benchmark audit, please cite:
 
 - **Code:** Released under the [MIT License](LICENSE).
 - **Manuscript text & figures:** CC-BY-4.0 (see [LICENSE](LICENSE)).
+- **First Author:** A.B.M. Kabir Hossain (ORCID `0000-0002-7069-7494`).
 - **Corresponding Author:** Sheikh Noor Abdullah (`sheikhnoorabdullah02@gmail.com`, ORCID `0009-0002-7193-4284`).
-- **Co-Author:** A.B.M. Kabir Hossain.

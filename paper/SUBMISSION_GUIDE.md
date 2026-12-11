@@ -4,8 +4,8 @@
 - **Target Journal:** *Artificial Intelligence in Medicine* (Elsevier, Q1)
 - **Article Type:** Full Length Article (Original Research)
 - **Publishing Model:** Subscription (`$0` APC — Non-Open-Access)
-- **Corresponding Author:** Sheikh Noor Abdullah (`sheikhnoorabdullah02@gmail.com`, ORCID `0009-0002-7193-4284`)
-- **Co-Author:** A.B.M. Kabir Hossain
+- **First Author:** A.B.M. Kabir Hossain (ORCID `0000-0002-7069-7494`)
+- **Second Author / Corresponding Author:** Sheikh Noor Abdullah (`sheikhnoorabdullah02@gmail.com`, ORCID `0009-0002-7193-4284`)
 
 ## 2. Pre-Submission Checklist
 - [x] `paper/main_review.pdf` compiled cleanly (3-pass `pdflatex + bibtex`, zero undefined references, zero `??`, zero `Underfull`/`Overfull \vbox` warnings) — 38 pages
@@ -17,7 +17,7 @@
 - [x] `refs.bib`: `54` entries, `54/54` cited in both `.tex` files
 - [x] All tables use a consistent, readable font (`\footnotesize`/`\small`) with abbreviations explained in a `tablenotes` legend where used (Table 1)
 - [x] Target journal is *Artificial Intelligence in Medicine* everywhere (`\journal{}` in both `.tex` files, `cover_letter.md`, this file, `CLAUDE.md`) — not the earlier *Computers in Biology and Medicine*
-- [x] Author list includes both Sheikh Noor Abdullah (corresponding, ORCID `0009-0002-7193-4284`) and A.B.M. Kabir Hossain (co-author), with matching CRediT statement
+- [x] Author list includes both A.B.M. Kabir Hossain (first author, ORCID `0000-0002-7069-7494`) and Sheikh Noor Abdullah (second/corresponding author, ORCID `0009-0002-7193-4284`), with matching CRediT statement
 - [x] `python3 scripts/verify_outputs.py` passes (all 24 figure files `.pdf`/`.png` + `data/processed/audit_plus_summary.json`)
 - [x] `python3 scripts/check_manuscript.py` passes (guardrail checks: no stale tags/metrics, bib cite/key match, abstract/highlight limits, main vs main_review numeric sync)
 

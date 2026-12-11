@@ -24,7 +24,7 @@ This manuscript represents original, unpublished work that is not under consider
 
 Sincerely,  
 
+**A.B.M. Kabir Hossain**, First Author (ORCID: 0000-0002-7069-7494)  
 **Sheikh Noor Abdullah**, Corresponding Author (ORCID: 0009-0002-7193-4284)  
-**A.B.M. Kabir Hossain**, Co-Author  
 Department of Information and Communication Engineering, Bangladesh Army University of Engineering & Technology (BAUET), Qadirabad Cantonment, Natore, Bangladesh  
 Email: `sheikhnoorabdullah02@gmail.com`

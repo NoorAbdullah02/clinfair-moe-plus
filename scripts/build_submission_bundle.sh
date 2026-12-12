@@ -24,7 +24,7 @@ echo "[build_submission_bundle] Regenerating cover letter, highlights, and suppl
 (
   cd paper
   pandoc cover_letter.md -o cover_letter.docx
-  pandoc cover_letter.md -o cover_letter.pdf --pdf-engine=pdflatex
+  pandoc cover_letter.md -o cover_letter.pdf --pdf-engine=pdflatex -V geometry:margin=0.85in -V fontsize=11pt
   python3 - <<'PY'
 lines = open('highlights.txt').read().splitlines()
 title = lines[0]

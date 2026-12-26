@@ -1,11 +1,11 @@
 To the Editor-in-Chief  
-*Artificial Intelligence in Medicine* (Elsevier)  
+*Biomedical Signal Processing and Control* (Elsevier)  
 
 **Subject:** Manuscript Submission — *"Development and Multi-Cohort Evaluation of ClinFair-MoE+: Patient-Disjoint, Leakage-Audited, Subgroup-Calibrated Mixture-of-Experts for Equitable 30-Day Diabetic Readmission Triage"* (Subscription Route, \$0 APC)
 
 Dear Editor-in-Chief,
 
-We respectfully submit our original research manuscript, **"Development and Multi-Cohort Evaluation of ClinFair-MoE+,"** for consideration as a Full-Length Original Research Article in *Artificial Intelligence in Medicine* (Subscription publishing model, zero Article Processing Charge).
+We respectfully submit our original research manuscript, **"Development and Multi-Cohort Evaluation of ClinFair-MoE+,"** for consideration as a Full Paper in *Biomedical Signal Processing and Control* (Subscription publishing model, zero Article Processing Charge).
 
 Predicting 30-day diabetic readmission remains a foundational clinical informatics problem, but published benchmarks on *Diabetes 130-US Hospitals* (UCI 296) commonly suffer from two translational failures we address directly: (1) patient-identity leakage from pre-split oversampling and row-level cross-validation, which inflates reported AUROC above 0.90 and which we show drops to a true `0.6060` under strict patient-grouped validation; and (2) severe demographic triage disparities under realistic hospital capacity budgets (e.g., `Age TPR Gap = 0.477`, `Missing-Race TPR = 0.122` at a 15% nurse-navigation cap).
 

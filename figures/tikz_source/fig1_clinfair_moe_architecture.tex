@@ -1,0 +1,184 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{txfonts}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.misc}
+
+% ---- palette ----
+\definecolor{navy}{HTML}{0B1F3A}
+\definecolor{skyaccent}{HTML}{6FB7FF}
+\definecolor{s1head}{HTML}{33475B}
+\definecolor{s2head}{HTML}{0E7C66}
+\definecolor{s3head}{HTML}{1A56C4}
+\definecolor{s4head}{HTML}{1B7A3D}
+
+\definecolor{s1fill}{HTML}{EEF1F5}
+\definecolor{s1line}{HTML}{8A99AC}
+
+\definecolor{amberfill}{HTML}{FEF3D6}
+\definecolor{amberline}{HTML}{C9891A}
+
+\definecolor{tealfill}{HTML}{E6F6F1}
+\definecolor{tealline}{HTML}{0E7C66}
+
+\definecolor{crimsonfill}{HTML}{FBE8EC}
+\definecolor{crimsonline}{HTML}{B5233E}
+
+\definecolor{violetfill}{HTML}{F1ECFA}
+\definecolor{violetline}{HTML}{6B3FA0}
+
+\definecolor{bluefill}{HTML}{E9F0FD}
+\definecolor{blueline}{HTML}{1A56C4}
+
+\definecolor{cyanfill}{HTML}{E4F4FB}
+\definecolor{cyanline}{HTML}{0E7AA8}
+
+\definecolor{greenfill}{HTML}{EAF7EE}
+\definecolor{greenline}{HTML}{1B7A3D}
+
+\begin{document}
+\small
+\begin{tikzpicture}[
+  font=\sffamily,
+  every node/.style={align=left},
+  box/.style={
+    rounded corners=3pt, draw, line width=1pt,
+    text width=6.9cm, inner sep=7pt, anchor=north,
+    minimum height=1cm
+  },
+  stagehdr/.style={
+    rounded corners=2pt, fill=#1, text=white, font=\sffamily\bfseries,
+    text width=6.9cm, align=center, inner sep=6pt
+  },
+  arrow/.style={-{Stealth[length=7pt,width=6pt]}, line width=1.1pt},
+  itemtext/.style={font=\scriptsize\sffamily}
+]
+
+% ===================== TITLE BAR =====================
+\node[fill=navy, text=white, rounded corners=2pt, inner sep=10pt,
+      minimum width=29.6cm, align=center] (title) at (14.6,0) {%
+  \Large\bfseries ClinFair-MoE+: Leakage-Audited, Pairwise \& Subgroup-Calibrated Mixture-of-Experts Architecture\\[3pt]
+  {\normalsize\color{skyaccent}\normalfont Strictly in-fold, patient-disjoint pipeline\quad$\bullet$\quad $P_{\text{pair}}=98$ (+4 high-card)\quad$\bullet$\quad EPV $=110.9$\quad$\bullet$\quad $139.2$\,ms / 1{,}000 patients}
+};
+
+% ===================== COLUMN ANCHORS =====================
+\coordinate (c1) at (0,-2.3);
+\coordinate (c2) at (7.6,-2.3);
+\coordinate (c3) at (15.2,-2.3);
+\coordinate (c4) at (22.8,-2.3);
+
+% ===================== STAGE HEADERS =====================
+\node[stagehdr=s1head] (h1) at (c1) {STAGE 1\\[1pt]\small\normalfont Data \& Feature Engineering};
+\node[stagehdr=s2head] (h2) at (c2) {STAGE 2\\[1pt]\small\normalfont Four Heterogeneous Experts};
+\node[stagehdr=s3head] (h3) at (c3) {STAGE 3\\[1pt]\small\normalfont Routing \& Calibration};
+\node[stagehdr=s4head] (h4) at (c4) {STAGE 4\\[1pt]\small\normalfont Capacity-Budgeted Equity Triage};
+
+% ===================== STAGE 1 =====================
+\node[box, fill=s1fill, draw=s1line, below=0.45cm of h1] (audit) {%
+  \textbf{Patient-Disjoint Cohort Audit}\\[2pt]
+  \begin{itemize}[font=\scriptsize\sffamily,leftmargin=10pt,itemsep=1.5pt,topsep=2pt]
+    \item UCI~296: $101{,}766 \rightarrow 99{,}343$ valid ($2{,}423$ expired/hospice excl.)
+    \item $69{,}990$ patients; $11{,}314$ readmit $<30$d ($11.39\%$)
+    \item 5-fold \texttt{StratifiedGroupKFold}, strict \texttt{patient\_nbr} grouping
+  \end{itemize}
+};
+\node[box, fill=amberfill, draw=amberline, below=0.4cm of audit] (transformer) {%
+  \textbf{FoldClinicalTransformer (in-fold only)}\\[2pt]
+  \begin{itemize}[font=\scriptsize\sffamily,leftmargin=10pt,itemsep=1.5pt,topsep=2pt]
+    \item Weighted ICD-9 chapters $+$ \texttt{250.xx} flag
+    \item Pairwise $\texttt{diag}_1{\times}\texttt{disch}$, $\texttt{diag}_1{\times}\texttt{adm}$, $\texttt{diag}_1{\times}\texttt{diag}_2$
+    \item 21-medication escalation \& utilization ratios
+    \item Explicit documentation-missingness flags
+    \item Inner 5-fold group-safe target encoding ($m{=}30/40$)
+    \item Base view $P{=}84$; pairwise view $P{=}98$; $+4$ native high-card columns
+  \end{itemize}
+};
+
+% ===================== STAGE 2 =====================
+\node[box, fill=tealfill, draw=tealline, below=0.45cm of h2] (e1) {%
+  \textbf{Expert 1 --- Global-LGBM}\\[2pt]
+  \begin{itemize}[font=\scriptsize\sffamily,leftmargin=10pt,itemsep=1.5pt,topsep=2pt]
+    \item 700 trees, 31 leaves, lr $=0.02$
+    \item High-order global threshold splits
+  \end{itemize}
+};
+\node[box, fill=crimsonfill, draw=crimsonline, below=0.32cm of e1] (e2) {%
+  \textbf{Expert 2 --- Pairwise-XGBoost}\\[2pt]
+  \begin{itemize}[font=\scriptsize\sffamily,leftmargin=10pt,itemsep=1.5pt,topsep=2pt]
+    \item 800 trees, \texttt{enable\_categorical=True}
+    \item 2-way clinical interaction target encoding
+  \end{itemize}
+};
+\node[box, fill=violetfill, draw=violetline, below=0.32cm of e2] (e3) {%
+  \textbf{Expert 3 --- HighCard Eq-CatBoost}\\[2pt]
+  \begin{itemize}[font=\scriptsize\sffamily,leftmargin=10pt,itemsep=1.5pt,topsep=2pt]
+    \item 900 ordered trees, \texttt{ctr\_complexity=2}
+    \item Inverse $(\text{Age}\times\text{Race})^{0.25}$ sample weights
+  \end{itemize}
+};
+\node[box, fill=bluefill, draw=blueline, below=0.32cm of e3] (e4) {%
+  \textbf{Expert 4 --- Clinical-MLP}\\[2pt]
+  \begin{itemize}[font=\scriptsize\sffamily,leftmargin=10pt,itemsep=1.5pt,topsep=2pt]
+    \item Dense $(96,48)$ hidden head
+    \item One-hot $+$ standardized continuous features
+  \end{itemize}
+};
+
+% ===================== STAGE 3 =====================
+\node[box, fill=cyanfill, draw=cyanline, below=0.45cm of h3, text width=6.9cm] (router) {%
+  \textbf{8-D Clinical Context Router}\\[2pt]
+  \begin{itemize}[font=\scriptsize\sffamily,leftmargin=10pt,itemsep=1.5pt,topsep=2pt]
+    \item Context $\varphi(x)$: age, missing-race, prior visits, inpatient ratio, acuity
+    \item Softmax weights $g(x) = \mathrm{softmax}(W_g^{\top}\varphi(x))$
+    \item Dynamic mixture logit $z_{\text{mix}}(x) = \sum_e g_e(x)\, z_{i,e}$
+  \end{itemize}
+};
+\node[box, fill=cyanfill, draw=cyanline, below=0.4cm of router] (calib) {%
+  \textbf{$L_2$-Shrunk Subgroup Calibration Head}\\[2pt]
+  \begin{itemize}[font=\scriptsize\sffamily,leftmargin=10pt,itemsep=1.5pt,topsep=2pt]
+    \item Age/race logit shift \& temperature: $\hat p = \sigma\!\big((z_{\text{mix}}+\beta_0+\beta_a+\beta_r)/\exp(\gamma)\big)$
+    \item Joint L-BFGS-B router $+$ calibration loss: $\mathrm{BCE} + 0.15\,\mathrm{Brier} + 0.05\,\mathrm{Fair} + L_2$
+    \item Verified: CITL $=-0.0007$, slope $=1.0336$, global ECE $=0.0015$ ($p{=}0.00018$)
+  \end{itemize}
+};
+
+% ===================== STAGE 4 =====================
+\node[box, fill=greenfill, draw=greenline, below=0.45cm of h4] (modeA) {%
+  \textbf{Mode A --- Budgeted Equalized Opportunity ($K{=}15\%$)}\\[2pt]
+  \begin{itemize}[font=\scriptsize\sffamily,leftmargin=10pt,itemsep=1.5pt,topsep=2pt]
+    \item 30-step bisection on global shift $\delta$, strictly under cap ($\mathrm{Flag}\%=14.92\%$)
+    \item Age TPR gap $0.477\rightarrow0.256$; min Age TPR $0.150\rightarrow0.244$
+    \item Missing-Race TPR $+160.9\%$; cohort PPV preserved ($0.2525$)
+  \end{itemize}
+};
+\node[box, fill=greenfill, draw=greenline, below=0.5cm of modeA] (modeB) {%
+  \textbf{Mode B --- Smooth-EO (Single Shared Cutoff)}\\[2pt]
+  \begin{itemize}[font=\scriptsize\sffamily,leftmargin=10pt,itemsep=1.5pt,topsep=2pt]
+    \item Zero group-specific thresholds; one shared $15.01\%$ cutoff
+    \item Differentiable smooth-TPR penalty, $\lambda_{\text{EO}} \in [0.25,3.00]$
+    \item Age gap $0.477{\rightarrow}0.244$; Missing-Race TPR $0.112{\rightarrow}0.335$
+  \end{itemize}
+};
+
+% ===================== FLOW ARROWS =====================
+\draw[arrow, color=s1head] (audit.south) -- (transformer.north);
+
+\draw[arrow, color=s1head] (transformer.east) -- (e1.west);
+\draw[arrow, color=s1head] (transformer.east) -- (e2.west);
+\draw[arrow, color=s1head] (transformer.east) -- (e3.west);
+\draw[arrow, color=s1head] (transformer.east) -- (e4.west);
+
+\draw[arrow, color=s2head] (e1.east) -- (router.west);
+\draw[arrow, color=s2head] (e2.east) -- (router.west);
+\draw[arrow, color=s2head] (e3.east) -- (router.west);
+\draw[arrow, color=s2head] (e4.east) -- (router.west);
+
+\draw[arrow, color=s3head] (router.south) -- (calib.north);
+
+\draw[arrow, color=s3head] (calib.east) -- (modeA.west);
+\draw[arrow, color=s3head] (calib.east) -- (modeB.west);
+
+\end{tikzpicture}
+\end{document}
